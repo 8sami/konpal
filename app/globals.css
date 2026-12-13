@@ -188,22 +188,37 @@
 }
 
 .site-header {
-  background: color-mix(in oklab, var(--ivory) 94%, transparent);
   color: var(--forest);
   inset-block-start: 0;
+  padding-block-start: clamp(0.75rem, 1.5vw, 1.25rem);
   position: fixed;
-  transition: transform 260ms var(--ease-out);
+  transition:
+    opacity 300ms var(--ease-out),
+    transform 300ms var(--ease-out);
   width: 100%;
   z-index: var(--z-sticky-nav);
-  backdrop-filter: blur(12px);
+}
+
+/* The floating bar stays out of the way until the page has been scrolled. */
+.site-header:not([data-docked]):not(:focus-within) {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-1.25rem);
 }
 
 .header-inner {
   align-items: center;
+  backdrop-filter: blur(16px) saturate(1.4);
+  background: color-mix(in oklab, var(--ivory) 92%, transparent);
+  border: 1px solid color-mix(in oklab, var(--forest) 10%, transparent);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 14px 34px -26px
+    color-mix(in oklab, var(--forest) 60%, transparent);
   display: grid;
   gap: 2rem;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  min-height: 76px;
+  min-height: 64px;
+  padding-inline: clamp(1.25rem, 2.5vw, 1.75rem);
 }
 
 .desktop-nav,
@@ -228,6 +243,10 @@
   flex-direction: column;
   justify-content: center;
   text-decoration: none;
+}
+
+.nav-link-label {
+  white-space: nowrap;
 }
 
 .nav-link-stroke {
@@ -1811,13 +1830,24 @@ body.menu-open {
   }
 }
 
-@media (max-width: 60rem) {
-  .desktop-nav {
+@media (max-width: 64rem) {
+  .header-inner {
     gap: 1rem;
+    padding-inline: 1rem;
   }
-  .nav-link {
-    font-size: 0.82rem;
+  .site-header .logo-mark {
+    width: clamp(5.75rem, 9vw, 7rem);
   }
+  .desktop-nav {
+    gap: 0.75rem;
+  }
+  .nav-link,
+  .header-action {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 60rem) {
   .hero-section {
     min-height: 620px;
   }
@@ -1848,10 +1878,11 @@ body.menu-open {
 @media (max-width: 48rem) {
   .header-inner {
     grid-template-columns: 1fr auto;
-    min-height: 68px;
+    min-height: 60px;
+    padding-inline: 1rem 0.5rem;
   }
   .scroll-stack {
-    --stack-top: 68px;
+    --stack-top: 76px;
   }
   .desktop-nav,
   .header-action {
