@@ -29,6 +29,7 @@ export function Header({
     { label: navigation.questions, href: "#questions" },
   ]
   const [menuOpen, setMenuOpen] = useState(false)
+  const [docked, setDocked] = useState(false)
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -37,6 +38,16 @@ export function Header({
 
     window.addEventListener("keydown", handleKeyDown)
     return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [])
+
+  useEffect(() => {
+    function handleScroll() {
+      setDocked(window.scrollY > 24)
+    }
+
+    handleScroll()
+    window.addEventListener("scroll", handleScroll, { passive: true })
+    return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
   useEffect(() => {
@@ -49,69 +60,78 @@ export function Header({
       <Link className="skip-link" href="#main-content">
         {common.skipToContent}
       </Link>
-      <header className="site-header">
-        <div className="header-inner container">
-          <nav aria-label={common.primaryNavigation} className="desktop-nav">
-            {links.map((link) => (
-              <Link className="nav-link" href={link.href} key={link.href}>
-                <span className="nav-link-label">{link.label}</span>
-                <svg
-                  aria-hidden="true"
-                  className="nav-link-stroke"
-                  preserveAspectRatio="none"
-                  viewBox="0 0 310 40"
-                >
-                  <path
-                    className="nav-link-path"
-                    d={UNDERLINE_PATH}
-                    fill="none"
-                    pathLength={100}
-                    stroke="currentColor"
-                    strokeDasharray={100}
-                    strokeLinecap="round"
-                    strokeWidth={10}
-                  />
-                </svg>
-              </Link>
-            ))}
-          </nav>
-          <Link aria-label={common.homeLabel} className="wordmark" href="#top">
-            <Image
-              alt={common.logoAlt}
-              className="logo-mark logo-mark-dark"
-              height={46}
-              src="/konpal-logo.png"
-              width={196}
-            />
-            <Image
-              alt=""
-              aria-hidden="true"
-              className="logo-mark logo-mark-light"
-              height={46}
-              src="/konpal-logo-white.png"
-              width={196}
-            />
-          </Link>
-          <a className="header-action" href={`mailto:${contactEmail}`}>
-            {copy.plantWithUs} <ArrowUpRight aria-hidden="true" size={16} />
-          </a>
-          <button
-            aria-controls="mobile-navigation"
-            aria-expanded={menuOpen}
-            aria-label={
-              menuOpen ? common.closeNavigation : common.openNavigation
-            }
-            className="menu-toggle"
-            onClick={() => setMenuOpen((open) => !open)}
-            type="button"
-          >
-            {menuOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
+      <header
+        className="site-header"
+        data-docked={docked || menuOpen ? "" : undefined}
+      >
+        <div className="container">
+          <div className="header-inner">
+            <nav aria-label={common.primaryNavigation} className="desktop-nav">
+              {links.map((link) => (
+                <Link className="nav-link" href={link.href} key={link.href}>
+                  <span className="nav-link-label">{link.label}</span>
+                  <svg
+                    aria-hidden="true"
+                    className="nav-link-stroke"
+                    preserveAspectRatio="none"
+                    viewBox="0 0 310 40"
+                  >
+                    <path
+                      className="nav-link-path"
+                      d={UNDERLINE_PATH}
+                      fill="none"
+                      pathLength={100}
+                      stroke="currentColor"
+                      strokeDasharray={100}
+                      strokeLinecap="round"
+                      strokeWidth={10}
+                    />
+                  </svg>
+                </Link>
+              ))}
+            </nav>
+            <Link
+              aria-label={common.homeLabel}
+              className="wordmark"
+              href="#top"
+            >
+              <Image
+                alt={common.logoAlt}
+                className="logo-mark logo-mark-dark"
+                height={46}
+                src="/konpal-logo.png"
+                width={196}
+              />
+              <Image
+                alt=""
+                aria-hidden="true"
+                className="logo-mark logo-mark-light"
+                height={46}
+                src="/konpal-logo-white.png"
+                width={196}
+              />
+            </Link>
+            <a className="header-action" href={`mailto:${contactEmail}`}>
+              {copy.plantWithUs} <ArrowUpRight aria-hidden="true" size={16} />
+            </a>
+            <button
+              aria-controls="mobile-navigation"
+              aria-expanded={menuOpen}
+              aria-label={
+                menuOpen ? common.closeNavigation : common.openNavigation
+              }
+              className="menu-toggle"
+              onClick={() => setMenuOpen((open) => !open)}
+              type="button"
+            >
+              {menuOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
         </div>
       </header>
       <nav
         aria-hidden={!menuOpen}
-        className={`mobile-navigation${menuOpen ? "is-open" : ""}`}
+        className={`mobile-navigation${menuOpen ? " is-open" : ""}`}
         id="mobile-navigation"
         inert={!menuOpen}
       >
