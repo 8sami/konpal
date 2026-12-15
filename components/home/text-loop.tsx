@@ -134,47 +134,46 @@ export default function TextLoop({
 
     apply()
 
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
-    ) {
-      return undefined
-    }
+    const mm = gsap.matchMedia()
 
-    let running = false
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      let running = false
 
-    const tick = (_time: number, deltaMs: number) => {
-      travel += SPEED * Math.min(0.05, deltaMs / 1000)
-      apply()
-    }
+      const tick = (_time: number, deltaMs: number) => {
+        travel += SPEED * Math.min(0.05, deltaMs / 1000)
+        apply()
+      }
 
-    const start = () => {
-      if (running) return
-      running = true
-      gsap.ticker.add(tick)
-    }
+      const start = () => {
+        if (running) return
+        running = true
+        gsap.ticker.add(tick)
+      }
 
-    const stop = () => {
-      if (!running) return
-      running = false
-      gsap.ticker.remove(tick)
-    }
+      const stop = () => {
+        if (!running) return
+        running = false
+        gsap.ticker.remove(tick)
+      }
 
-    const observer =
-      typeof IntersectionObserver !== "undefined"
-        ? new IntersectionObserver(([entry]) => {
-            if (entry.isIntersecting) start()
-            else stop()
-          })
-        : null
+      const observer =
+        typeof IntersectionObserver !== "undefined"
+          ? new IntersectionObserver(([entry]) => {
+              if (entry.isIntersecting) start()
+              else stop()
+            })
+          : null
 
-    if (observer) observer.observe(root)
-    else start()
+      if (observer) observer.observe(root)
+      else start()
 
-    return () => {
-      observer?.disconnect()
-      stop()
-    }
+      return () => {
+        observer?.disconnect()
+        stop()
+      }
+    })
+
+    return () => mm.revert()
   }, [metrics])
 
   const loopText = unit.repeat(metrics.reps)
