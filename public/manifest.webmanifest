@@ -1,0 +1,19 @@
+{
+  "name": "Konpal",
+  "short_name": "Konpal",
+  "description": "Konpal is a youth-led organization planting trees as Sadaqah Jariyah.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5E9DB",
+  "theme_color": "#1B3B1C",
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

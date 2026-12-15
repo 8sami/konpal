@@ -1,226 +1,240 @@
 "use client"
 
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react"
+import {
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react"
 
-const VIEW_W = 1600
+import { gsap } from "@/lib/gsap"
+
+const VIEW_W = 1200
 const VIEW_H = 520
-const CENTER_Y = VIEW_H / 2
-const SPEED = 120
-const FONT_SIZE = 61
+const CY = VIEW_H / 2
+const EDGE_PAD = 6
+const RIBBON_WIDTH = 86
+const SPEED = 90
+const FONT_SIZE = 46
 const FONT_WEIGHT = 800
-const LETTER_SPACING = 3
-const RIBBON_WIDTH = 115
-const WAVE_AMPLITUDE = 198
-const WAVE_STEP = 427
-const WAVE_HALF = 213
-const PATH_D = `M -${WAVE_STEP} ${CENTER_Y} Q -${WAVE_HALF} ${CENTER_Y - WAVE_AMPLITUDE} 0 ${CENTER_Y} T ${WAVE_STEP} ${CENTER_Y} T ${WAVE_STEP * 2} ${CENTER_Y} T ${WAVE_STEP * 3} ${CENTER_Y} T ${WAVE_STEP * 4} ${CENTER_Y} T ${VIEW_W + WAVE_STEP} ${CENTER_Y}`
+const LETTER_SPACING = 2
 
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect
 
-function wrap(value: number, length: number) {
-  return ((value % length) + length) % length
+const wrap = (value: number, length: number) =>
+  ((value % length) + length) % length
+
+interface TextLoopProps {
+  text: string
+  separator?: string
+  ribbonColor?: string
+  color?: string
+  uppercase?: boolean
+  curviness?: number
 }
 
-export function TextLoop({
+export default function TextLoop({
   text,
-  separator,
-}: {
-  text: string
-  separator: string
-}) {
+  separator = "·",
+  ribbonColor = "var(--charcoal)",
+  color = "var(--ivory)",
+  uppercase = false,
+  curviness = 90,
+}: TextLoopProps) {
   const rootRef = useRef<HTMLDivElement>(null)
   const pathRef = useRef<SVGPathElement>(null)
   const measureRef = useRef<SVGTextElement>(null)
   const headRef = useRef<SVGTextPathElement>(null)
   const tailRef = useRef<SVGTextPathElement>(null)
+  const progressRef = useRef(0)
 
-  const [cycleLength, setCycleLength] = useState(0)
-  const [repetitions, setRepetitions] = useState(1)
+  const [metrics, setMetrics] = useState({ length: 0, reps: 1 })
 
-  const rawId = useId()
-  const pathId = `text-loop-${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}`
+  const pathId = `text-loop-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`
 
-  const unit = `${String(text)}\u00A0${separator}\u00A0`
-  const textStyle = {
-    fontSize: `${FONT_SIZE}px`,
-    fontWeight: FONT_WEIGHT,
-    letterSpacing: `${LETTER_SPACING}px`,
-  }
+  const d = useMemo(() => {
+    const c = Math.max(0, curviness)
+    const room = Math.max(20, CY - RIBBON_WIDTH / 2 - EDGE_PAD)
+    const amplitude = Math.min(c * 2.2, room * 2)
+    return `M -320 ${CY} Q -160 ${CY - amplitude} 0 ${CY} T 320 ${CY} T 640 ${CY} T 960 ${CY} T 1280 ${CY} T ${VIEW_W + 320} ${CY}`
+  }, [curviness])
+
+  const unit = useMemo(() => {
+    const base = uppercase ? text.toUpperCase() : text
+    const gap = separator ? `\u00A0${separator}\u00A0` : "\u00A0\u00A0\u00A0"
+    return `${base}${gap}`
+  }, [text, separator, uppercase])
+
+  const textStyle: CSSProperties = useMemo(
+    () => ({
+      fontSize: `${FONT_SIZE}px`,
+      fontWeight: FONT_WEIGHT,
+      letterSpacing: `${LETTER_SPACING}px`,
+    }),
+    []
+  )
 
   useIsomorphicLayoutEffect(() => {
-    const path = pathRef.current
-    const measure = measureRef.current
-    if (!path || !measure) return
+    const pathEl = pathRef.current
+    const measureEl = measureRef.current
+    if (!pathEl || !measureEl) return undefined
 
     let cancelled = false
 
-    const measurePath = () => {
+    const measure = () => {
       if (cancelled) return
 
+      let length = 0
+      let unitWidth = 0
       try {
-        const totalLength = path.getTotalLength()
-        const unitWidth = measure.getComputedTextLength()
-        if (!totalLength || !unitWidth) return
-
-        const nextRepetitions = Math.max(
-          2,
-          Math.ceil(totalLength / unitWidth) + 1
-        )
-
-        setRepetitions(nextRepetitions)
-        setCycleLength(unitWidth * nextRepetitions)
+        length = pathEl.getTotalLength()
+        unitWidth = measureEl.getComputedTextLength()
       } catch {
         return
       }
+      if (!length || !unitWidth) return
+
+      const reps = Math.max(1, Math.round(length / unitWidth))
+      setMetrics((prev) =>
+        prev.length === length && prev.reps === reps
+          ? prev
+          : { length, reps }
+      )
     }
 
-    measurePath()
-    if (document.fonts?.ready) {
-      document.fonts.ready.then(measurePath).catch(() => {})
+    measure()
+    if (typeof document !== "undefined" && document.fonts?.ready) {
+      document.fonts.ready.then(measure).catch(() => {})
     }
 
     return () => {
       cancelled = true
     }
-  }, [unit])
+  }, [d, unit])
 
   useIsomorphicLayoutEffect(() => {
-    const root = rootRef.current
     const head = headRef.current
     const tail = tailRef.current
-    if (!root || !head || !tail || !cycleLength) return
+    const root = rootRef.current
+    const { length } = metrics
+    if (!head || !tail || !root || !length) return undefined
 
-    let travel = 0
-    let frame = 0
-    let previous = 0
-    let visible = true
-    let reduced = false
+    let travel = progressRef.current * length
 
     const apply = () => {
-      const offset = wrap(travel, cycleLength)
+      const offset = wrap(travel, length)
+      progressRef.current = offset / length
       head.setAttribute("startOffset", String(offset))
-      tail.setAttribute("startOffset", String(offset - cycleLength))
-    }
-
-    const tick = (now: number) => {
-      if (!previous) previous = now
-      const delta = Math.min(0.05, (now - previous) / 1000)
-      previous = now
-      travel += SPEED * delta
-      apply()
-      frame = window.requestAnimationFrame(tick)
-    }
-
-    const start = () => {
-      if (frame || !visible || reduced) return
-      previous = 0
-      frame = window.requestAnimationFrame(tick)
-    }
-
-    const stop = () => {
-      if (!frame) return
-      window.cancelAnimationFrame(frame)
-      frame = 0
-    }
-
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
-    reduced = motionQuery.matches
-
-    const onMotionChange = () => {
-      reduced = motionQuery.matches
-      if (reduced) {
-        stop()
-        travel = 0
-        apply()
-      } else {
-        start()
-      }
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.isIntersecting
-        if (visible) start()
-        else stop()
-      },
-      { threshold: 0.1 }
-    )
-
-    // Pointer entry can only resume the loop; it never pauses it.
-    const onPointerEnter = () => {
-      visible = true
-      start()
+      tail.setAttribute("startOffset", String(offset - length))
     }
 
     apply()
-    start()
-    observer.observe(root)
-    root.addEventListener("pointerenter", onPointerEnter)
-    motionQuery.addEventListener("change", onMotionChange)
+
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return undefined
+    }
+
+    let running = false
+
+    const tick = (_time: number, deltaMs: number) => {
+      travel += SPEED * Math.min(0.05, deltaMs / 1000)
+      apply()
+    }
+
+    const start = () => {
+      if (running) return
+      running = true
+      gsap.ticker.add(tick)
+    }
+
+    const stop = () => {
+      if (!running) return
+      running = false
+      gsap.ticker.remove(tick)
+    }
+
+    const observer =
+      typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) start()
+            else stop()
+          })
+        : null
+
+    if (observer) observer.observe(root)
+    else start()
 
     return () => {
-      observer.disconnect()
-      root.removeEventListener("pointerenter", onPointerEnter)
+      observer?.disconnect()
       stop()
-      motionQuery.removeEventListener("change", onMotionChange)
     }
-  }, [cycleLength])
+  }, [metrics])
 
-  const loopText = unit.repeat(repetitions)
-  const textLength = cycleLength || undefined
+  const loopText = unit.repeat(metrics.reps)
 
   return (
-    <div className="text-loop" ref={rootRef}>
+    <div ref={rootRef} className="text-loop">
       <svg
-        aria-label={text}
         className="text-loop-svg"
-        role="img"
         viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
+        preserveAspectRatio="xMidYMid meet"
+        role="img"
+        aria-label={text}
       >
         <text
-          aria-hidden="true"
-          className="text-loop-measure"
           ref={measureRef}
+          className="text-loop-measure"
           style={textStyle}
+          aria-hidden="true"
         >
           {unit}
         </text>
-        <g>
-          <path
-            className="text-loop-ribbon"
-            d={PATH_D}
-            fill="none"
-            id={pathId}
-            ref={pathRef}
-            strokeLinecap="round"
-            strokeWidth={RIBBON_WIDTH}
-          />
-          <text
-            aria-hidden="true"
-            className="text-loop-copy"
-            dominantBaseline="central"
-            lengthAdjust="spacing"
-            style={textStyle}
-            textLength={textLength}
-          >
-            <textPath href={`#${pathId}`} ref={headRef} startOffset={0}>
-              {loopText}
-            </textPath>
-          </text>
-          <text
-            aria-hidden="true"
-            className="text-loop-copy"
-            dominantBaseline="central"
-            lengthAdjust="spacing"
-            style={textStyle}
-            textLength={textLength}
-          >
-            <textPath href={`#${pathId}`} ref={tailRef} startOffset="-100%">
-              {loopText}
-            </textPath>
-          </text>
-        </g>
+
+        <path
+          ref={pathRef}
+          id={pathId}
+          d={d}
+          fill="none"
+          stroke={ribbonColor}
+          strokeWidth={RIBBON_WIDTH}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+
+        <text
+          className="text-loop-text"
+          style={textStyle}
+          fill={color}
+          dominantBaseline="central"
+          aria-hidden="true"
+          textLength={metrics.length || undefined}
+          lengthAdjust="spacing"
+        >
+          <textPath ref={headRef} href={`#${pathId}`} startOffset={0}>
+            {loopText}
+          </textPath>
+        </text>
+
+        <text
+          className="text-loop-text"
+          style={textStyle}
+          fill={color}
+          dominantBaseline="central"
+          aria-hidden="true"
+          textLength={metrics.length || undefined}
+          lengthAdjust="spacing"
+        >
+          <textPath ref={tailRef} href={`#${pathId}`} startOffset={0}>
+            {loopText}
+          </textPath>
+        </text>
       </svg>
     </div>
   )

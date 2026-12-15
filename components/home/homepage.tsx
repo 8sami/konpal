@@ -1,27 +1,16 @@
-import { Footer } from "@/components/layout/footer"
-import { Header } from "@/components/layout/header"
-import type { Dictionary } from "@/i18n/types"
+import { Footer } from "@/components/sections/Footer"
+import { Navbar } from "@/components/sections/Navbar"
 
 import { HomeSections } from "./sections"
 
-export function HomePage({
-  dictionary,
-  locale,
-}: {
-  dictionary: Dictionary
-  locale: string
-}) {
+export function HomePage() {
   return (
-    <div className="marketing-site" id="top">
-      <Header
-        common={dictionary.common}
-        copy={dictionary.header}
-        navigation={dictionary.home.navigation}
-      />
+    <div id="top">
+      <Navbar />
       <main id="main-content">
-        <HomeSections dictionary={dictionary} locale={locale} />
+        <HomeSections />
       </main>
-      <Footer common={dictionary.common} copy={dictionary.footer} />
+      <Footer />
     </div>
   )
 }
