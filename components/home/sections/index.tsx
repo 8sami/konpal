@@ -42,7 +42,7 @@ export const homeSections: HomeSectionDefinition[] = [
     render: ({ dictionary }) => (
       <HeroSection
         copy={dictionary.home.hero}
-        tagline={dictionary.common.tagline}
+        logoAlt={dictionary.common.logoAlt}
       />
     ),
   },

@@ -376,45 +376,118 @@ body.menu-open {
 .hero-section {
   background: var(--forest);
   color: var(--cream);
-  min-height: 680px;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 100vh;
+  min-height: 100dvh;
   overflow: clip;
-  padding-block: 10rem 5rem;
+  padding-block: clamp(4.5rem, 10vh, 8rem) 0;
   position: relative;
+}
+
+.hero-flora {
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+}
+
+.hero-flora-item {
+  height: auto;
+  position: absolute;
+  user-select: none;
+}
+
+/* Static clusters hug the bottom corners and stay inside the viewport. */
+.hero-corner {
+  bottom: 0;
+  height: clamp(11rem, 30vh, 20rem);
+  position: absolute;
+  width: clamp(12rem, 26vw, 23rem);
+}
+
+.hero-corner-left {
+  left: clamp(0.5rem, 1vw, 0.875rem);
+}
+
+/* Mirrored so both corners share one composition. */
+.hero-corner-right {
+  right: clamp(0.5rem, 1vw, 0.875rem);
+  transform: scaleX(-1);
+}
+
+.hero-flora-leaf-back {
+  bottom: 0;
+  left: 0;
+  rotate: -16deg;
+  transform-origin: bottom left;
+  width: 48%;
+}
+
+.hero-flora-anemone,
+.hero-flora-ranunculus {
+  bottom: 10%;
+  left: 6%;
+  rotate: -8deg;
+  width: 30%;
+}
+
+.hero-flora-daisy {
+  bottom: 52%;
+  left: 38%;
+  rotate: 12deg;
+  width: 18%;
+}
+
+.hero-flora-leaf-inner {
+  bottom: 6%;
+  left: 56%;
+  rotate: 48deg;
+  width: 23%;
 }
 
 .hero-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.8fr);
-  min-height: 470px;
+  align-items: center;
+  display: flex;
+  justify-content: center;
   position: relative;
-  z-index: 1;
-  align-content: center;
+  width: 100%;
+  z-index: 2;
 }
 
 .hero-copy {
-  align-self: center;
+  align-items: center;
   animation: hero-rise-in 800ms var(--ease-out) both;
-  max-width: 52rem;
-  padding-block: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  max-width: 56rem;
   position: relative;
-  z-index: 2;
+  text-align: center;
+}
+
+.hero-logo {
+  height: auto;
+  width: clamp(9.5rem, 20vw, 16rem);
 }
 
 .hero-section h1 {
   color: var(--cream);
-  font-size: clamp(3.6rem, 8vw, 7.6rem);
-  font-weight: 900;
-  letter-spacing: -0.065em;
-  line-height: 0.96;
-  max-width: 10ch;
+  font-size: clamp(3.1rem, 7.4vw, 6.6rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  margin-block-start: clamp(1.5rem, 4vh, 3rem);
+  max-width: 15ch;
+  text-wrap: balance;
 }
 
 .hero-description {
   color: color-mix(in oklab, var(--cream) 88%, var(--forest));
-  font-size: clamp(1.125rem, 1.8vw, 1.4rem);
-  line-height: 1.5;
-  margin-block-start: 1.75rem;
-  max-width: 38ch;
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  line-height: 1.55;
+  margin-block-start: clamp(1.25rem, 3vh, 1.9rem);
+  max-width: 44ch;
+  text-wrap: balance;
 }
 
 .hero-actions {
@@ -422,7 +495,81 @@ body.menu-open {
   display: flex;
   flex-wrap: wrap;
   gap: 0.8rem;
-  margin-block-start: 2.25rem;
+  justify-content: center;
+  margin-block-start: clamp(1.75rem, 4vh, 2.5rem);
+}
+
+.hero-showcase {
+  align-items: flex-end;
+  display: flex;
+  height: clamp(11rem, 27vh, 18.5rem);
+  justify-content: center;
+  pointer-events: none;
+  position: relative;
+  width: 100%;
+  z-index: 1;
+}
+
+.hero-plant {
+  align-items: flex-end;
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  position: relative;
+}
+
+/* The mascot stands beside the pot, tucked slightly behind it. */
+.hero-character {
+  aspect-ratio: 271 / 347;
+  bottom: 0;
+  height: clamp(7rem, 17vh, 10rem);
+  left: 50%;
+  position: absolute;
+  transform: translateX(calc(-100% + var(--explorer-offset, -2.5rem)));
+  transition: transform var(--explorer-duration, 0ms)
+    cubic-bezier(0.22, 0.8, 0.25, 1);
+  z-index: 0;
+}
+
+.hero-character-facing {
+  display: block;
+  height: 100%;
+  transform: scaleX(var(--explorer-facing, 1));
+  transform-origin: center bottom;
+  transition: transform 180ms ease-out;
+}
+
+.hero-character-image {
+  animation: hero-character-idle 3.8s ease-in-out infinite;
+  filter: drop-shadow(
+    0 14px 18px color-mix(in oklab, var(--deep-pine) 60%, transparent)
+  );
+  height: 100%;
+  transform-origin: 50% 100%;
+  width: 100%;
+  will-change: transform;
+}
+
+.hero-character.is-walking .hero-character-image {
+  animation: hero-character-walk 680ms ease-in-out infinite;
+}
+
+.hero-character.is-hopping .hero-character-image {
+  animation: hero-character-hop 700ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.hero-character.is-curious .hero-character-image {
+  animation: hero-character-curious 1.05s ease-in-out both;
+}
+
+.hero-sapling {
+  filter: drop-shadow(
+    0 18px 22px color-mix(in oklab, var(--deep-pine) 55%, transparent)
+  );
+  height: 100%;
+  position: relative;
+  width: auto;
+  z-index: 1;
 }
 
 .button-primary,
@@ -464,145 +611,10 @@ body.menu-open {
   transform: translateY(-2px);
 }
 
-.hero-stage {
-  /* Stage tunables: canvas, rings, sapling, entrance and hover. */
-  --stage-width: min(600px, 90vw);
-  --ring-color: color-mix(in oklab, var(--cream) 18%, transparent);
-  --ring-inner: 72%;
-  --glow-inner: color-mix(in oklab, var(--cream) 14%, transparent);
-  --glow-outer: color-mix(in oklab, var(--cream) 6%, transparent);
-  --plant-size: 72%;
-  --plant-bottom: 19%;
-  --plant-float: 6px;
-  --plant-float-duration: 6s;
-  --enter-duration: 700ms;
-  --enter-step: 100ms;
-  --hover-grow-duration: 900ms;
-  --hover-grow-scale: 1.12;
-  --leaf-sway-duration: 7s;
-  --leaf-sway-lift: 9px;
-  --leaf-sway-drift: 5px;
-  --leaf-sway-angle: 7deg;
-  --leaf-base-rotation: 42deg;
-  /* Accent positions, rotations, float distances and timings. */
-  --daisy-left: 74%;
-  --daisy-top: 12%;
-  --daisy-width: 14%;
-  --daisy-rotation: 10deg;
-  --daisy-float-duration: 6.2s;
-  --daisy-float-delay: -1.1s;
-  --daisy-bob: 8px;
-  --daisy-drift: 4px;
-  --anemone-left: 7%;
-  --anemone-top: 40%;
-  --anemone-width: 11%;
-  --anemone-rotation: -8deg;
-  --anemone-float-duration: 7.4s;
-  --anemone-float-delay: -2.6s;
-  --anemone-bob: 6px;
-  --anemone-drift: 3px;
-  --ranunculus-left: 88.5%;
-  --ranunculus-top: 58%;
-  --ranunculus-width: 9%;
-  --ranunculus-rotation: -15deg;
-  --ranunculus-float-duration: 5.3s;
-  --ranunculus-float-delay: -0.8s;
-  --ranunculus-bob: 10px;
-  --ranunculus-drift: 5px;
-  --leaf-left: 24%;
-  --leaf-top: 71.5%;
-  --leaf-width: 14%;
-  --leaf-two-left: 12%;
-  --leaf-two-top: 69%;
-  --leaf-two-width: 9%;
-  --leaf-two-rotation: 18deg;
-  --leaf-two-sway-duration: 8.5s;
-  --leaf-two-sway-delay: -2.4s;
-  --leaf-three-left: 84.5%;
-  --leaf-three-top: 1%;
-  --leaf-three-width: 8.2%;
-  --leaf-three-rotation: -28deg;
-  --leaf-three-sway-duration: 9.5s;
-  --leaf-three-sway-delay: -1.7s;
-  --leaf-four-left: 86.5%;
-  --leaf-four-top: 76.9%;
-  --leaf-four-width: 7.8%;
-  --leaf-four-rotation: 135deg;
-  --leaf-four-sway-duration: 7.8s;
-  --leaf-four-sway-delay: -3.2s;
-  align-self: center;
-  aspect-ratio: 1;
-  justify-self: center;
-  max-width: 100%;
-  position: relative;
-  width: var(--stage-width);
-}
-
-.hero-stage-content {
-  inset: 0;
-  position: absolute;
-}
-
-/* Static rings and a very soft light behind the sapling. */
-.stage-ring {
-  border: 1px solid var(--ring-color);
-  border-radius: 50%;
-  pointer-events: none;
-  position: absolute;
-}
-
-.stage-ring-outer {
-  inset: 0;
-}
-
-.stage-ring-inner {
-  inset: calc((100% - var(--ring-inner)) / 2);
-}
-
-.stage-glow {
-  background:
-    radial-gradient(circle at 50% 58%, var(--glow-inner), transparent 34%),
-    radial-gradient(circle at 50% 64%, var(--glow-outer), transparent 68%);
-  inset: 0;
-  pointer-events: none;
-  position: absolute;
-}
-
-.stage-plant {
-  bottom: var(--plant-bottom);
-  height: var(--plant-size);
-  left: calc((100% - var(--plant-size)) / 2);
-  position: absolute;
-  translate: calc(var(--mx, 0) * var(--parallax-plant, 0px))
-    calc(var(--my, 0) * var(--parallax-plant, 0px));
-  width: var(--plant-size);
-  z-index: 1;
-}
-
-.stage-plant .stage-enter {
-  animation: stage-fade var(--enter-duration) var(--ease-out) 0ms both;
-}
-
-.stage-plant-float {
-  animation: plant-float var(--plant-float-duration) ease-in-out infinite
-    alternate;
-  height: 100%;
-  width: 100%;
-}
-
-.stage-plant-image {
-  filter: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.35));
-  height: 100%;
-  object-fit: contain;
-  width: 100%;
-}
-
-/* Outer: position + parallax. Inner layers: entrance, float, sway, rotation. */
+/* Shared motion layers used by the static contact leaves. */
 .stage-accent {
   aspect-ratio: 1;
   position: absolute;
-  translate: calc(var(--mx, 0) * var(--parallax-depth, 0px))
-    calc(var(--my, 0) * var(--parallax-depth, 0px));
   z-index: 2;
 }
 
@@ -612,7 +624,7 @@ body.menu-open {
 }
 
 .stage-accent .stage-enter {
-  animation: stage-enter var(--enter-duration) var(--ease-out)
+  animation: stage-enter var(--enter-duration, 700ms) var(--ease-out)
     var(--enter-delay, 0ms) both;
 }
 
@@ -630,115 +642,13 @@ body.menu-open {
 }
 
 .stage-rotate {
-  transform: rotate(var(--base-rotation, 0deg)) scale(1);
-  transition: transform var(--hover-grow-duration) var(--ease-out);
+  transform: rotate(var(--base-rotation, 0deg));
 }
 
 .stage-accent-image {
   height: 100%;
   object-fit: contain;
   width: 100%;
-}
-
-.stage-daisy {
-  --base-rotation: var(--daisy-rotation);
-  --bob: var(--daisy-bob);
-  --drift: var(--daisy-drift);
-  --enter-delay: calc(var(--enter-step) * 1);
-  --float-delay: var(--daisy-float-delay);
-  --float-duration: var(--daisy-float-duration);
-  --parallax-depth: var(--parallax-daisy, 12px);
-  left: var(--daisy-left);
-  top: var(--daisy-top);
-  width: var(--daisy-width);
-}
-
-.stage-anemone {
-  --base-rotation: var(--anemone-rotation);
-  --bob: var(--anemone-bob);
-  --drift: var(--anemone-drift);
-  --enter-delay: calc(var(--enter-step) * 2);
-  --float-delay: var(--anemone-float-delay);
-  --float-duration: var(--anemone-float-duration);
-  --parallax-depth: var(--parallax-anemone, 10px);
-  left: var(--anemone-left);
-  top: var(--anemone-top);
-  width: var(--anemone-width);
-}
-
-.stage-ranunculus {
-  --base-rotation: var(--ranunculus-rotation);
-  --bob: var(--ranunculus-bob);
-  --drift: var(--ranunculus-drift);
-  --enter-delay: calc(var(--enter-step) * 3);
-  --float-delay: var(--ranunculus-float-delay);
-  --float-duration: var(--ranunculus-float-duration);
-  --parallax-depth: var(--parallax-ranunculus, 14px);
-  left: var(--ranunculus-left);
-  top: var(--ranunculus-top);
-  width: var(--ranunculus-width);
-}
-
-.stage-leaf {
-  --base-rotation: var(--leaf-base-rotation);
-  --enter-delay: calc(var(--enter-step) * 4);
-  --parallax-depth: var(--parallax-leaf, 11px);
-  --sway-delay: 0s;
-  --sway-duration: var(--leaf-sway-duration);
-  left: var(--leaf-left);
-  top: var(--leaf-top);
-  width: var(--leaf-width);
-}
-
-.stage-leaf-two {
-  --base-rotation: var(--leaf-two-rotation);
-  --enter-delay: calc(var(--enter-step) * 5);
-  --parallax-depth: var(--parallax-leaf-two, 9px);
-  --sway-delay: var(--leaf-two-sway-delay);
-  --sway-duration: var(--leaf-two-sway-duration);
-  left: var(--leaf-two-left);
-  top: var(--leaf-two-top);
-  width: var(--leaf-two-width);
-}
-
-.stage-leaf-three {
-  --base-rotation: var(--leaf-three-rotation);
-  --enter-delay: calc(var(--enter-step) * 6);
-  --parallax-depth: var(--parallax-leaf-three, 8px);
-  --sway-delay: var(--leaf-three-sway-delay);
-  --sway-duration: var(--leaf-three-sway-duration);
-  left: var(--leaf-three-left);
-  top: var(--leaf-three-top);
-  width: var(--leaf-three-width);
-}
-
-.stage-leaf-four {
-  --base-rotation: var(--leaf-four-rotation);
-  --enter-delay: calc(var(--enter-step) * 7);
-  --parallax-depth: var(--parallax-leaf-four, 9px);
-  --sway-delay: var(--leaf-four-sway-delay);
-  --sway-duration: var(--leaf-four-sway-duration);
-  left: var(--leaf-four-left);
-  top: var(--leaf-four-top);
-  width: var(--leaf-four-width);
-}
-
-.stage-leaf .stage-float {
-  animation: none;
-}
-
-.stage-leaf .stage-sway {
-  animation: leaf-sway var(--sway-duration) ease-in-out var(--sway-delay)
-    infinite;
-}
-
-@keyframes stage-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
 }
 
 @keyframes stage-enter {
@@ -749,15 +659,6 @@ body.menu-open {
   to {
     opacity: 1;
     transform: scale(1);
-  }
-}
-
-@keyframes plant-float {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(calc(var(--plant-float) * -1));
   }
 }
 
@@ -799,12 +700,6 @@ body.menu-open {
   }
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .stage-flower:hover .stage-rotate {
-    transform: rotate(var(--base-rotation, 0deg)) scale(var(--hover-grow-scale));
-  }
-}
-
 @keyframes hero-rise-in {
   from {
     opacity: 0;
@@ -816,36 +711,68 @@ body.menu-open {
   }
 }
 
-@keyframes hero-fade-in {
-  from {
-    opacity: 0;
+@keyframes hero-character-idle {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
   }
-  to {
-    opacity: 1;
+  50% {
+    transform: translateY(-1px) rotate(1deg);
   }
 }
 
-.hero-stage[data-paused="true"] .stage-enter,
-.hero-stage[data-paused="true"] .stage-plant-float,
-.hero-stage[data-paused="true"] .stage-float,
-.hero-stage[data-paused="true"] .stage-sway,
-.hero-stage[data-paused="true"] .stage-rotate {
-  animation-play-state: paused;
+@keyframes hero-character-walk {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg) scale(1, 1);
+  }
+  50% {
+    transform: translateY(-1px) rotate(1deg) scale(0.99, 1.01);
+  }
 }
 
-.hero-stage[data-parallax="off"] .stage-plant,
-.hero-stage[data-parallax="off"] .stage-accent {
-  translate: 0 0;
+@keyframes hero-character-hop {
+  0% {
+    transform: translateY(0) rotate(0) scale(1, 1);
+  }
+  34% {
+    transform: translateY(-8px) rotate(-3deg) scale(0.97, 1.04);
+  }
+  66% {
+    transform: translateY(0) rotate(2deg) scale(1.05, 0.94);
+  }
+  82% {
+    transform: translateY(-1px) rotate(1deg) scale(0.99, 1.01);
+  }
+  100% {
+    transform: translateY(0) rotate(0) scale(1, 1);
+  }
 }
 
-.hero-caption {
-  align-self: end;
-  animation: hero-fade-in 800ms var(--ease-out) 700ms both;
-  color: color-mix(in oklab, var(--cream) 72%, var(--forest));
-  font-size: 0.95rem;
-  grid-column: 1 / -1;
-  justify-self: end;
-  margin-block-start: 2rem;
+@keyframes hero-character-curious {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0) scale(1, 1);
+  }
+  25% {
+    transform: translateY(-1px) rotate(-8deg) scale(1, 1);
+  }
+  55% {
+    transform: translateY(0) rotate(4deg) scale(1.02, 0.98);
+  }
+  75% {
+    transform: translateY(-1px) rotate(-3deg) scale(1, 1);
+  }
+}
+
+@keyframes footer-mascot-sway {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-0.35deg);
+  }
+  50% {
+    transform: translateY(-1px) rotate(0.35deg);
+  }
 }
 
 .section-paper {
@@ -1732,6 +1659,21 @@ body.menu-open {
   margin-block-end: 1.5rem;
 }
 
+.footer-mascot-stage {
+  align-items: flex-end;
+  display: flex;
+  justify-content: flex-end;
+  margin-block-start: auto;
+  min-height: clamp(6.5rem, 8vw, 7rem);
+}
+
+.footer-mascot {
+  animation: footer-mascot-sway 4.4s ease-in-out infinite;
+  height: auto;
+  transform-origin: 48% 88%;
+  width: clamp(5rem, 7vw, 6.5rem);
+}
+
 .footer-wordmark {
   color: var(--cream);
   font-size: clamp(3.5rem, 8vw, 7rem);
@@ -1753,7 +1695,6 @@ body.menu-open {
   font-size: 0.85rem;
   gap: 0.5rem 2rem;
   justify-content: space-between;
-  margin-block-start: auto;
   padding-block: 0.5rem;
 }
 
@@ -1791,10 +1732,6 @@ body.menu-open {
 .reveal.reveal-ready.is-visible {
   opacity: 1;
   transform: translateY(0);
-}
-
-.parallax {
-  transform: translateY(var(--parallax-y, 0));
 }
 
 @keyframes menu-in {
@@ -1848,12 +1785,6 @@ body.menu-open {
 }
 
 @media (max-width: 60rem) {
-  .hero-section {
-    min-height: 620px;
-  }
-  .hero-inner {
-    grid-template-columns: minmax(0, 1.1fr) minmax(13rem, 0.8fr);
-  }
   .goal-inner {
     grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.8fr);
   }
@@ -1910,40 +1841,33 @@ body.menu-open {
     visibility: visible;
   }
   .hero-section {
-    min-height: 0;
-    padding-block: 8.5rem 2.5rem;
+    padding-block-start: clamp(3.5rem, 8vh, 5.5rem);
   }
-  .hero-inner {
-    gap: 2rem;
-    grid-template-columns: minmax(0, 1fr);
-    min-height: 0;
-  }
-  .hero-copy {
-    padding-block: 1rem;
+  .hero-logo {
+    width: clamp(8.5rem, 30vw, 12rem);
   }
   .hero-section h1 {
-    font-size: clamp(3.55rem, 14vw, 6rem);
-    max-width: 9ch;
+    font-size: clamp(3rem, 11.5vw, 4.6rem);
+    max-width: 13ch;
   }
-  .hero-inner > .parallax {
-    grid-column: 1 / -1;
-    justify-self: center;
-    width: 90%;
+  .hero-description {
+    max-width: 36ch;
   }
-  .hero-stage {
-    width: 100%;
+  .hero-showcase {
+    height: clamp(10rem, 25vh, 15rem);
   }
-  .stage-ranunculus {
-    display: none;
+  .hero-character {
+    height: clamp(5.75rem, 13vh, 7.75rem);
+  }
+  .hero-corner {
+    height: clamp(7.5rem, 20vh, 11rem);
+    width: clamp(7.25rem, 30vw, 12rem);
   }
   .marquee-section {
     padding-block: 2rem 3rem;
   }
   .text-loop-svg {
     min-height: 190px;
-  }
-  .hero-caption {
-    margin-block-start: 1rem;
   }
   .goal-inner {
     align-items: start;
@@ -2055,6 +1979,9 @@ body.menu-open {
 }
 
 @media (max-width: 24rem) {
+  .hero-section h1 {
+    font-size: clamp(2.5rem, 13vw, 3rem);
+  }
   .hero-actions {
     align-items: stretch;
     flex-direction: column;
@@ -2104,29 +2031,20 @@ body.menu-open {
   .marquee-toggle {
     display: none;
   }
-  .parallax {
-    transform: none;
-  }
   .hero-copy,
+  .hero-character-image,
+  .footer-mascot,
   .stage-enter,
   .stage-accent .stage-enter,
-  .stage-plant-float,
   .stage-float,
   .stage-sway,
   .contact-leaf .stage-sway,
-  .stage-rotate,
-  .hero-caption {
+  .stage-rotate {
     animation: none;
   }
-  .stage-plant,
-  .stage-accent {
-    translate: 0 0;
-  }
-  .stage-rotate {
+  .hero-character,
+  .hero-character-facing {
     transition: none;
-  }
-  .stage-flower:hover .stage-rotate {
-    transform: rotate(var(--base-rotation, 0deg)) scale(1);
   }
   .word-reveal span {
     opacity: 1 !important;

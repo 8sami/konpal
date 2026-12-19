@@ -32,6 +32,16 @@ export function Footer({
           </Link>
           <p>{common.tagline}</p>
         </div>
+        <div aria-hidden="true" className="footer-mascot-stage">
+          <Image
+            alt=""
+            className="footer-mascot"
+            height={317}
+            sizes="(max-width: 48rem) 5rem, 6.5rem"
+            src="/footer-character-cutout.png"
+            width={388}
+          />
+        </div>
         <div className="footer-bottom">
           <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
           <div className="footer-socials">
