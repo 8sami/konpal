@@ -2,7 +2,6 @@ import { ArrowDown, ArrowUpRight } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 
-import { HeroCharacterExplorer } from "@/components/home/hero-character-explorer"
 import { participationLink } from "@/components/home/participation-link"
 import type { HomeDictionary } from "@/i18n/types"
 
@@ -110,7 +109,6 @@ export function HeroSection({
             width={649}
           />
         </div>
-        <HeroCharacterExplorer />
       </div>
     </section>
   )
