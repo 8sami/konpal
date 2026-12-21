@@ -228,6 +228,12 @@
   gap: clamp(1rem, 2.5vw, 2.5rem);
 }
 
+/* Side columns must be able to shrink so the wordmark stays centred. */
+.desktop-nav {
+  justify-self: start;
+  min-width: 0;
+}
+
 .nav-link,
 .header-action,
 .footer-bottom,

@@ -25,8 +25,6 @@ export function Header({
   const links = [
     { label: navigation.purpose, href: "#purpose" },
     { label: navigation.takePart, href: "#take-part" },
-    { label: navigation.plantations, href: "#plantations" },
-    { label: navigation.questions, href: "#questions" },
   ]
   const [menuOpen, setMenuOpen] = useState(false)
   const [docked, setDocked] = useState(false)
@@ -131,7 +129,7 @@ export function Header({
       </header>
       <nav
         aria-hidden={!menuOpen}
-        className={`mobile-navigation${menuOpen ? " is-open" : ""}`}
+        className={`mobile-navigation${menuOpen ? "is-open" : ""}`}
         id="mobile-navigation"
         inert={!menuOpen}
       >
