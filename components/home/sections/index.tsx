@@ -3,6 +3,7 @@ import { Fragment, type ReactNode } from "react"
 import type { Dictionary } from "@/i18n/types"
 
 import { ContactSection } from "./contact"
+import { EventsSection } from "./events"
 import { FaqSection } from "./faq"
 import { GoalSection } from "./goal"
 import { HeroSection } from "./hero"
@@ -66,6 +67,10 @@ export const homeSections: HomeSectionDefinition[] = [
     render: ({ dictionary, locale }) => (
       <StatsSection copy={dictionary.home.stats} locale={locale} />
     ),
+  },
+  {
+    key: "events",
+    render: ({ dictionary }) => <EventsSection copy={dictionary.home.events} />,
   },
   {
     key: "ways",

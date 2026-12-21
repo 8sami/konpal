@@ -70,6 +70,24 @@
       "volunteers": "Volunteers gathered",
       "raised": "Raised"
     },
+    "events": {
+      "title": "What we are up to next",
+      "empty": "New events will be announced soon.",
+      "items": [
+        {
+          "id": "placeholder-event",
+          "label": "Upcoming event",
+          "title": "Event title goes here",
+          "description": "Placeholder: a short explanation of the event and why it matters. Replace this entry in i18n/dictionaries/en.json.",
+          "date": "Date to be announced",
+          "location": "",
+          "cta": "Help us plant",
+          "subject": "Join the next Konpal event",
+          "image": "",
+          "imageAlt": ""
+        }
+      ]
+    },
     "ways": {
       "title": "Choose how to help.",
       "lead": "Fund a tree, volunteer, or partner with Konpal.",
