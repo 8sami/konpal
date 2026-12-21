@@ -106,9 +106,11 @@ export function RevealWords({ text }: { text: string }) {
 export function CountUp({
   value,
   locale = "en",
+  suffix = "",
 }: {
   value: number
   locale?: string
+  suffix?: string
 }) {
   const ref = useRef<HTMLSpanElement>(null)
 
@@ -130,13 +132,14 @@ export function CountUp({
 
         function tick(now: number) {
           const progress = Math.min((now - start) / duration, 1)
-          target.textContent = Math.round(
-            value * (1 - (1 - progress) ** 4)
-          ).toLocaleString(locale)
+          target.textContent =
+            Math.round(value * (1 - (1 - progress) ** 4)).toLocaleString(
+              locale
+            ) + suffix
           if (progress < 1) requestAnimationFrame(tick)
         }
 
-        target.textContent = "0"
+        target.textContent = `0${suffix}`
         requestAnimationFrame(tick)
       },
       { threshold: 0.5 }
@@ -144,11 +147,12 @@ export function CountUp({
 
     observer.observe(element)
     return () => observer.disconnect()
-  }, [value, locale])
+  }, [value, locale, suffix])
 
   return (
     <span className="num" ref={ref}>
       {value.toLocaleString(locale)}
+      {suffix}
     </span>
   )
 }

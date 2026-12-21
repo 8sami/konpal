@@ -903,6 +903,7 @@ body.menu-open {
 }
 
 .goal-section,
+.stats-section,
 .purpose-section,
 .ways-section,
 .statement-section,
@@ -944,6 +945,7 @@ body.menu-open {
 }
 
 .goal-copy h2,
+.stats-heading h2,
 .ways-intro h2,
 .options-heading h2,
 .plantation-head h2,
@@ -992,6 +994,52 @@ body.menu-open {
   color: color-mix(in oklab, var(--charcoal) 68%, var(--ivory));
   margin-block-start: 2rem;
   padding-block-start: 1rem;
+}
+
+.stats-section {
+  border-start-end-radius: 4rem;
+  border-start-start-radius: 4rem;
+  margin-block-start: -2rem;
+  position: relative;
+  z-index: 3;
+}
+
+.stats-heading h2 {
+  margin-inline: auto;
+  max-width: 14ch;
+  text-align: center;
+}
+
+.stats-grid {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: clamp(3rem, 7vw, 6rem) 0 0;
+  text-align: center;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.stat-number {
+  color: var(--forest);
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 900;
+  letter-spacing: -0.07em;
+  line-height: 0.95;
+  margin: 0;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  margin-block-start: 1rem;
+  opacity: 0.6;
+  text-transform: uppercase;
 }
 
 .purpose-section {
@@ -1905,6 +1953,12 @@ body.menu-open {
   }
   .options-heading {
     position: static;
+  }
+}
+
+@media (max-width: 40rem) {
+  .stats-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

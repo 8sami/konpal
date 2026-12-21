@@ -64,6 +64,12 @@
         }
       ]
     },
+    "stats": {
+      "title": "What we have done so far",
+      "trees": "Trees planted",
+      "volunteers": "Volunteers gathered",
+      "raised": "Raised"
+    },
     "ways": {
       "title": "Choose how to help.",
       "lead": "Fund a tree, volunteer, or partner with Konpal.",

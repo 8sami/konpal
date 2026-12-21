@@ -12,6 +12,7 @@ import { PlantationSection } from "./plantation"
 import { PurposeSection } from "./purpose"
 import { ScrollStack } from "./scroll-stack"
 import { StatementSection } from "./statement"
+import { StatsSection } from "./stats"
 import { ValuesSection } from "./values"
 import { WaysSection } from "./ways"
 
@@ -58,6 +59,12 @@ export const homeSections: HomeSectionDefinition[] = [
     stack: "overlay",
     render: ({ dictionary }) => (
       <PurposeSection copy={dictionary.home.purpose} />
+    ),
+  },
+  {
+    key: "stats",
+    render: ({ dictionary, locale }) => (
+      <StatsSection copy={dictionary.home.stats} locale={locale} />
     ),
   },
   {
