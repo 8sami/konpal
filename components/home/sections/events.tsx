@@ -58,16 +58,6 @@ export function EventsSection({ copy }: { copy: HomeDictionary["events"] }) {
       className="events-section section-forest"
       id="events"
     >
-      <Image
-        alt=""
-        aria-hidden="true"
-        className="events-hill"
-        height={512}
-        loading="lazy"
-        sizes="(max-width: 64rem) 100vw, 64rem"
-        src="/hill.webp"
-        width={512}
-      />
       <div className="container">
         <Reveal className="events-heading">
           <h2 id="events-title">{copy.title}</h2>
