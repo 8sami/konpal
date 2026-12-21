@@ -908,7 +908,6 @@ body.menu-open {
 .purpose-section,
 .ways-section,
 .statement-section,
-.options-section,
 .plantation-section,
 .values-section,
 .faq-section,
@@ -949,7 +948,6 @@ body.menu-open {
 .stats-heading h2,
 .events-heading h2,
 .ways-intro h2,
-.options-heading h2,
 .plantation-head h2,
 .values-heading h2,
 .faq-heading h2,
@@ -963,7 +961,6 @@ body.menu-open {
 
 .goal-copy .lead,
 .ways-intro .lead,
-.options-heading .lead,
 .plantation-head .lead,
 .faq-heading .lead,
 .contact-inner .lead {
@@ -1335,16 +1332,45 @@ body.menu-open {
 }
 
 .ways-columns {
+  align-items: stretch;
   display: grid;
   gap: 1.25rem;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .ways-column {
   align-content: space-between;
+  border-radius: 2.5rem;
   display: grid;
-  min-height: 340px;
-  padding: clamp(1.5rem, 4vw, 3.5rem);
+  min-height: 420px;
+  padding: clamp(1.5rem, 3vw, 2.75rem);
+}
+
+.ways-column-dark {
+  min-height: 480px;
+}
+
+.button-primary-outline {
+  align-items: center;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  font-size: 0.9rem;
+  font-weight: 800;
+  gap: 0.75rem;
+  justify-content: center;
+  justify-self: start;
+  min-height: 56px;
+  padding: 0.85rem 1.5rem;
+  text-decoration: none;
+  transition:
+    background-color 180ms ease-out,
+    color 180ms ease-out;
+}
+
+.button-primary-outline:hover {
+  background: var(--forest);
+  color: var(--cream);
 }
 
 .ways-column-dark {
@@ -1358,11 +1384,13 @@ body.menu-open {
 }
 
 .ways-column h3 {
-  font-size: clamp(2rem, 4vw, 3.6rem);
+  font-size: clamp(1.9rem, 3vw, 2.9rem);
+  hyphens: manual;
+  overflow-wrap: normal;
   font-weight: 900;
   letter-spacing: -0.055em;
   line-height: 1;
-  max-width: 12ch;
+  max-width: none;
 }
 
 .ways-column p {
@@ -1372,7 +1400,6 @@ body.menu-open {
   max-width: 35ch;
 }
 
-.ways-column a:not(.underline-link),
 .plantation-detail a {
   align-items: center;
   display: inline-flex;
@@ -1384,7 +1411,6 @@ body.menu-open {
   text-decoration: none;
 }
 
-.ways-column a:not(.underline-link):hover,
 .plantation-detail a:hover {
   text-decoration: underline;
   text-underline-offset: 0.3em;
@@ -1491,71 +1517,6 @@ body.menu-open {
   justify-self: end;
   max-width: 30ch;
   padding-block-start: 1rem;
-}
-
-.options-layout {
-  display: grid;
-  gap: clamp(3rem, 8vw, 8rem);
-  grid-template-columns: minmax(14rem, 0.75fr) minmax(0, 1.25fr);
-}
-
-.options-heading {
-  align-self: start;
-  position: sticky;
-  top: 7rem;
-}
-
-.option-row {
-  align-items: center;
-  border-block-start: 1px solid var(--color-rule);
-  color: var(--charcoal);
-  display: grid;
-  gap: 1.25rem;
-  grid-template-columns: minmax(0, 1fr) 2rem;
-  min-height: 118px;
-  padding: 1.25rem 1rem;
-  text-decoration: none;
-  transition:
-    background-color 180ms ease-out,
-    color 180ms ease-out,
-    transform 180ms ease-out;
-}
-
-.option-row:last-child {
-  border-block-end: 1px solid var(--color-rule);
-}
-
-.option-row:hover {
-  background: var(--forest);
-  color: var(--cream);
-  transform: scale(1.015);
-}
-
-.option-copy {
-  display: grid;
-  gap: 0.35rem;
-}
-
-.option-copy strong {
-  font-size: clamp(1.2rem, 2.2vw, 1.65rem);
-  font-weight: 900;
-  letter-spacing: -0.035em;
-}
-
-.option-copy > span {
-  color: color-mix(in oklab, var(--charcoal) 68%, var(--ivory));
-  font-size: 0.95rem;
-  line-height: 1.45;
-  max-width: 44ch;
-}
-
-.option-row:hover .option-copy > span,
-.option-row:hover .option-number {
-  color: color-mix(in oklab, var(--cream) 78%, var(--forest));
-}
-
-.option-arrow {
-  justify-self: end;
 }
 
 .plantation-inner {
@@ -2037,11 +1998,10 @@ body.menu-open {
     flex-direction: column;
     gap: 0.5rem;
   }
-  .options-layout,
   .faq-layout {
     grid-template-columns: minmax(0, 1fr);
   }
-  .options-heading {
+  .faq-heading {
     position: static;
   }
 }
@@ -2176,7 +2136,8 @@ body.menu-open {
   .ways-columns {
     grid-template-columns: minmax(0, 1fr);
   }
-  .ways-column {
+  .ways-column,
+  .ways-column-dark {
     min-height: 280px;
   }
   .purpose-heading h2 {
@@ -2195,12 +2156,6 @@ body.menu-open {
   }
   .statement-signoff {
     justify-self: start;
-  }
-  .option-row {
-    gap: 0.7rem;
-    grid-template-columns: minmax(0, 1fr) 1.5rem;
-    min-height: 104px;
-    padding-inline: 0.25rem;
   }
   .plantation-story {
     gap: 1.5rem;
@@ -2249,9 +2204,6 @@ body.menu-open {
   .goal-number {
     font-size: clamp(3.7rem, 18vw, 5rem);
   }
-  .option-copy > span {
-    font-size: 0.9rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2261,7 +2213,6 @@ body.menu-open {
   .site-header,
   .button-primary,
   .button-secondary,
-  .option-row,
   .underline-link-path,
   .nav-link-path,
   .faq-icons svg,

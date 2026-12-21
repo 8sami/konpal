@@ -89,20 +89,29 @@
       ]
     },
     "ways": {
-      "title": "Choose how to help.",
-      "lead": "Fund a tree, volunteer, or partner with Konpal.",
+      "title": "How you can help",
+      "lead": "Three ways to take part. Pick the one that fits you.",
       "cards": [
         {
-          "title": "Fund trees and saplings",
-          "description": "Fund a tree or donate saplings for a planting effort.",
-          "cta": "Support a planting",
-          "subject": "Support tree planting"
+          "title": "Volunteer",
+          "description": "Join Konpal and help put trees in the ground.",
+          "cta": "Be part of the team",
+          "subject": "Volunteer with Konpal",
+          "featured": false
         },
         {
-          "title": "Plant together",
-          "description": "Volunteer, host a planting, or sponsor the work.",
-          "cta": "Explore partnership",
-          "subject": "Partner with Konpal"
+          "title": "Sponsor trees",
+          "description": "Fund trees and the care that helps them take root.",
+          "cta": "Sponsor a tree",
+          "subject": "Sponsor trees",
+          "featured": true
+        },
+        {
+          "title": "Brand collaboration",
+          "description": "Partner with Konpal so that we both benefit from a lasting relationship.",
+          "cta": "Collaborate with us",
+          "subject": "Brand collaboration with Konpal",
+          "featured": false
         }
       ]
     },
@@ -110,36 +119,6 @@
       "ariaLabel": "Konpal's planting principles",
       "text": "A tree is a promise to care for what we plant, and to be open about how it grows.",
       "signoff": "Care in the ground. Transparency along the way."
-    },
-    "options": {
-      "title": "Ways to take part.",
-      "lead": "Start with the part you can play.",
-      "items": [
-        {
-          "title": "Fund a tree",
-          "description": "Support a tree and the care that helps it take root."
-        },
-        {
-          "title": "Donate saplings",
-          "description": "Give young trees a place to begin growing."
-        },
-        {
-          "title": "Sponsor the work",
-          "description": "Support through a brand, merchandise, or CSR partnership."
-        },
-        {
-          "title": "Volunteer",
-          "description": "Join a planting effort with a volunteer group."
-        },
-        {
-          "title": "Host a plantation",
-          "description": "Bring a local group together to plant with Konpal’s support."
-        },
-        {
-          "title": "Partner with Konpal",
-          "description": "Talk with us about a corporate partnership."
-        }
-      ]
     },
     "plantation": {
       "title": "The first sponsored plantation.",

@@ -8,7 +8,6 @@ import { FaqSection } from "./faq"
 import { GoalSection } from "./goal"
 import { HeroSection } from "./hero"
 import { MarqueeSection } from "./marquee"
-import { OptionsSection } from "./options"
 import { PlantationSection } from "./plantation"
 import { PurposeSection } from "./purpose"
 import { ScrollStack } from "./scroll-stack"
@@ -80,12 +79,6 @@ export const homeSections: HomeSectionDefinition[] = [
     key: "statement",
     render: ({ dictionary }) => (
       <StatementSection copy={dictionary.home.statement} />
-    ),
-  },
-  {
-    key: "options",
-    render: ({ dictionary }) => (
-      <OptionsSection copy={dictionary.home.options} />
     ),
   },
   {
