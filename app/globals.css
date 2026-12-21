@@ -905,6 +905,7 @@ body.menu-open {
 .goal-section,
 .stats-section,
 .events-section,
+.testimonials-section,
 .purpose-section,
 .ways-section,
 .statement-section,
@@ -947,6 +948,7 @@ body.menu-open {
 .goal-copy h2,
 .stats-heading h2,
 .events-heading h2,
+.testimonials-heading h2,
 .ways-intro h2,
 .plantation-head h2,
 .values-heading h2,
@@ -1029,6 +1031,47 @@ body.menu-open {
   color: var(--cream);
   margin-inline: auto;
   text-align: center;
+}
+
+.testimonials-heading h2 {
+  margin-inline: auto;
+  max-width: 14ch;
+  text-align: center;
+}
+
+.testimonials-grid {
+  column-gap: 1.5rem;
+  columns: 3 18rem;
+  margin-block-start: clamp(3rem, 7vw, 6rem);
+}
+
+.testimonial {
+  break-inside: avoid;
+  margin-block-end: 1.5rem;
+}
+
+.testimonial figure {
+  background: var(--white);
+  border-radius: 2.5rem;
+  color: var(--charcoal);
+  margin: 0;
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.testimonial blockquote {
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.testimonial figcaption {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  margin-block-start: 1.5rem;
+  opacity: 0.6;
+  text-transform: uppercase;
 }
 
 .events-list {

@@ -167,6 +167,31 @@
       "ariaLabel": "Konpal tagline",
       "text": "greenToday, greenerTomorrow",
       "separator": "✦"
+    },
+    "testimonials": {
+      "title": "What people say about us",
+      "items": [
+        {
+          "quote": "Placeholder testimonial one. Replace this text with the real words.",
+          "author": "Name goes here"
+        },
+        {
+          "quote": "Placeholder testimonial two. Replace this text with the real words, which may be a little longer than the others to show the layout.",
+          "author": "Name goes here"
+        },
+        {
+          "quote": "Placeholder testimonial three.",
+          "author": "Name goes here"
+        },
+        {
+          "quote": "Placeholder testimonial four. Replace this text with the real words from a supporter or volunteer.",
+          "author": "Name goes here"
+        },
+        {
+          "quote": "Placeholder testimonial five. Replace this text with the real words.",
+          "author": "Name goes here"
+        }
+      ]
     }
   }
 }

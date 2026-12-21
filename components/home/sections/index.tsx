@@ -13,6 +13,7 @@ import { PurposeSection } from "./purpose"
 import { ScrollStack } from "./scroll-stack"
 import { StatementSection } from "./statement"
 import { StatsSection } from "./stats"
+import { TestimonialsSection } from "./testimonials"
 import { ValuesSection } from "./values"
 import { WaysSection } from "./ways"
 
@@ -74,6 +75,12 @@ export const homeSections: HomeSectionDefinition[] = [
   {
     key: "ways",
     render: ({ dictionary }) => <WaysSection copy={dictionary.home.ways} />,
+  },
+  {
+    key: "testimonials",
+    render: ({ dictionary }) => (
+      <TestimonialsSection copy={dictionary.home.testimonials} />
+    ),
   },
   {
     key: "statement",
