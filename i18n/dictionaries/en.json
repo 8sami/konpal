@@ -136,10 +136,36 @@
       ]
     },
     "contact": {
-      "title": "Help put down the next root.",
-      "lead": "Tell us how you would like to take part.",
-      "cta": "Get in touch",
-      "subject": "Take part with Konpal"
+      "quote": "Placeholder: the hadith about planting a tree, with its exact wording and source, goes here.",
+      "cta": "You know what to do",
+      "dialogTitle": "Choose how you want to contribute",
+      "dialogClose": "Close",
+      "options": [
+        {
+          "title": "Sponsor a tree",
+          "description": "Fund a tree and the care that helps it take root.",
+          "cta": "Book details",
+          "subject": "Sponsor a tree",
+          "channel": "email",
+          "featured": true
+        },
+        {
+          "title": "Be part of the team",
+          "description": "Show your interest by joining our Discord server or emailing us.",
+          "cta": "Join the team",
+          "subject": "Join the Konpal team",
+          "channel": "discord",
+          "featured": false
+        },
+        {
+          "title": "Brand collaboration",
+          "description": "Get in touch to discuss how we can collaborate and make good things happen.",
+          "cta": "Get in touch",
+          "subject": "Brand collaboration with Konpal",
+          "channel": "email",
+          "featured": false
+        }
+      ]
     },
     "faq": {
       "title": "Questions about planting",

@@ -1,9 +1,10 @@
-import { ArrowUpRight } from "lucide-react"
 import Image from "next/image"
 
+import { ContributeDialog } from "@/components/home/contribute-dialog"
 import { participationLink } from "@/components/home/participation-link"
 import { Reveal } from "@/components/motion/reveals"
 import type { HomeDictionary } from "@/i18n/types"
+import { discordInviteUrl } from "@/lib/site"
 
 // Leaves drift away from the neem tree in the contact section.
 const contactLeaves = [
@@ -53,14 +54,17 @@ export function ContactSection({ copy }: { copy: HomeDictionary["contact"] }) {
       ))}
       <div className="contact-inner container">
         <Reveal>
-          <h2 id="contact-title">{copy.title}</h2>
-          <p className="lead">{copy.lead}</p>
-          <a
-            className="button-primary button-cream"
-            href={participationLink(copy.subject)}
-          >
-            {copy.cta} <ArrowUpRight aria-hidden="true" size={18} />
-          </a>
+          <h2 id="contact-title">{copy.quote}</h2>
+          <ContributeDialog
+            copy={copy}
+            options={copy.options.map((option) => ({
+              ...option,
+              href:
+                option.channel === "discord" && discordInviteUrl
+                  ? discordInviteUrl
+                  : participationLink(option.subject),
+            }))}
+          />
         </Reveal>
       </div>
     </section>
