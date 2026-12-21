@@ -389,18 +389,17 @@ body.menu-open {
 }
 
 .hero-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.8fr);
-  min-height: 470px;
+  display: block;
   position: relative;
+  text-align: center;
   z-index: 1;
-  align-content: center;
 }
 
 .hero-copy {
   align-self: center;
   animation: hero-rise-in 800ms var(--ease-out) both;
-  max-width: 52rem;
+  margin-inline: auto;
+  max-width: 60rem;
   padding-block: 2.5rem;
   position: relative;
   z-index: 2;
@@ -412,7 +411,8 @@ body.menu-open {
   font-weight: 900;
   letter-spacing: -0.065em;
   line-height: 0.96;
-  max-width: 10ch;
+  margin-inline: auto;
+  max-width: 11ch;
 }
 
 .hero-description {
@@ -420,6 +420,7 @@ body.menu-open {
   font-size: clamp(1.125rem, 1.8vw, 1.4rem);
   line-height: 1.5;
   margin-block-start: 1.75rem;
+  margin-inline: auto;
   max-width: 38ch;
 }
 
@@ -428,7 +429,34 @@ body.menu-open {
   display: flex;
   flex-wrap: wrap;
   gap: 0.8rem;
+  justify-content: center;
   margin-block-start: 2.25rem;
+}
+
+.vine {
+  pointer-events: none;
+  position: absolute;
+  will-change: transform;
+  z-index: 0;
+}
+
+.vine-image {
+  height: auto;
+  width: 100%;
+}
+
+.hero-vine-left {
+  inset-block-start: -2rem;
+  inset-inline-start: -3rem;
+  transform-origin: top left;
+  width: clamp(14rem, 34vw, 32rem);
+}
+
+.hero-vine-right {
+  inset-block-end: -3rem;
+  inset-inline-end: -2.5rem;
+  transform-origin: bottom right;
+  width: clamp(11rem, 26vw, 24rem);
 }
 
 .button-primary,
@@ -845,13 +873,12 @@ body.menu-open {
 }
 
 .hero-caption {
-  align-self: end;
   animation: hero-fade-in 800ms var(--ease-out) 700ms both;
   color: color-mix(in oklab, var(--cream) 72%, var(--forest));
   font-size: 0.95rem;
-  grid-column: 1 / -1;
-  justify-self: end;
   margin-block-start: 2rem;
+  position: relative;
+  z-index: 2;
 }
 
 .section-paper {

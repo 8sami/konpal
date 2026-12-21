@@ -32,11 +32,12 @@
       "questions": "Questions"
     },
     "hero": {
-      "title": "Plant a tree. Grow hope.",
-      "description": "A tree planted with care can keep giving, long after planting day.",
-      "primaryCta": "Fund a tree",
-      "primarySubject": "Fund a tree",
-      "secondaryCta": "Discover Konpal"
+      "title": "Plant trees for a greener tomorrow",
+      "description": "A non-profit organization planting trees for charity.",
+      "primaryCta": "Sponsor trees",
+      "primarySubject": "Sponsor trees",
+      "secondaryCta": "Join our Discord",
+      "secondarySubject": "Join the Konpal Discord"
     },
     "goal": {
       "title": "Plant {count} trees with care.",
