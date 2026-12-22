@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "once-ui": {
+      "type": "http",
+      "url": "https://once-ui.com/api/mcp"
+    }
+  }
+}

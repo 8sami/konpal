@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "name": "konpal",
+  "surfaces": [
+    "landing",
+    "blog",
+    "dashboard"
+  ],
+  "slices": [
+    "newsletter",
+    "feedback",
+    "sentry",
+    "email"
+  ],
+  "locales": [
+    "en",
+    "hu"
+  ]
+}
