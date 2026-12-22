@@ -1,4 +1,5 @@
 import { Column, SkipLink } from "@once-ui-system/core";
+import "@/app/(landing)/components/landing.css";
 import { Banner, Footer, Header } from "@/app/(landing)/components";
 
 /**
@@ -18,7 +19,7 @@ export default function BlogLayout({
       {/* Above the header's fade, below overlays (Drawer and Dialog sit at 9). */}
       <Banner zIndex={3} />
       <Header />
-      <Column as="main" id="main" fillWidth horizontal="center" flex={1} paddingY="m">
+      <Column as="main" id="main" fillWidth horizontal="center" flex={1} paddingTop="m" paddingBottom="160">
         {children}
       </Column>
       <Footer />

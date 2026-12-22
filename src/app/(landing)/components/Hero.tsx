@@ -1,62 +1,96 @@
-import { PrismGlow } from "@/components/effects/PrismGlow";
-import {
-  Button,
-  Column,
-  Heading,
-  Row,
-  SmartLink,
-  Text,
-} from "@once-ui-system/core";
-import { getLocale } from "@/lib/i18n/server";
-import { labelsFor } from "@/lib/i18n";
+import { Button, Column, Heading, Logo, Row, Text } from "@once-ui-system/core";
+import { TREE_GOAL, impactStats } from "@/content/landing/impact";
 import { landingLabels } from "@/content/landing/labels";
+import { labelsFor } from "@/lib/i18n";
+import { getLocale } from "@/lib/i18n/server";
+import { schema } from "@/resources";
+import { Ground } from "./Ground";
+import { HopeTree } from "./artwork/HopeTree";
+import { FarHill, NearHill } from "./artwork/Ridge";
 
-/** The theme's own colours, so a rebrand in once-ui.config.js carries here too. */
-const PRISM = [
-  "var(--brand-background-strong)",
-  "var(--brand-on-background-weak)",
-  "var(--accent-on-background-weak)",
-];
+/** The first screen: a tree with one leaf for every tree Konpal hopes to plant. */
+export async function Hero() {
+  const locale = await getLocale();
+  const { hero } = labelsFor(landingLabels, locale);
+  const format = new Intl.NumberFormat(locale);
+  const planted = impactStats.find((stat) => stat.key === "trees")?.value ?? 0;
+  const fill = (text: string) =>
+    text.replace("{goal}", format.format(TREE_GOAL)).replace("{planted}", format.format(planted));
 
-export async function Hero({ ...flex }: React.ComponentProps<typeof Column>) {
-  const t = labelsFor(landingLabels, await getLocale());
-  const { hero } = t;
   return (
-    <Column fillWidth horizontal="center" gap="64" {...flex}>
-      <PrismGlow
-        position="absolute"
-        top="0"
-        left="0"
-        fillWidth
-        height="48rem"
-        count={9}
-        angle={-16}
-        spread={16}
-        clearance={0.6}
-        blur={0.85}
-        intensity={0.85}
-        colors={PRISM}
-        pointerEvents="none"
-        style={{
-          maskImage: "linear-gradient(to bottom, transparent, black 20%, black 55%, transparent)",
-        }}
-      />
-      <Column maxWidth="s" horizontal="center" align="center" gap="24" zIndex={1}>
-        <Heading as="h1" textVariant="display-strong-l" wrap="balance">
-          {hero.title} <Text onBackground="neutral-weak">{hero.titleMuted}</Text>
+    <Ground
+      artwork={
+        <>
+          <div aria-hidden="true" className="hero-sun" />
+          <FarHill />
+          <div className="hero-tree">
+            <HopeTree goal={TREE_GOAL} label={fill(hero.treeAlt)} planted={planted} />
+          </div>
+          <NearHill />
+          <Row
+            position="absolute"
+            top="32"
+            left="0"
+            fillWidth
+            horizontal="center"
+            paddingX="l"
+            zIndex={1}
+            s={{ paddingX: "16" }}
+          >
+            <Row maxWidth={1280}>
+              <Logo
+                alt={schema.name}
+                href="/"
+                size="m"
+                wordmark="/trademarks/konpal-logo-white.png"
+              />
+            </Row>
+          </Row>
+        </>
+      }
+      aria-labelledby="hero-title"
+      ground="sprout"
+      minHeight="min(100svh, 52rem)"
+      paddingBottom="var(--hero-foot)"
+      paddingTop="104"
+      vertical="center"
+    >
+      <Column gap="32" maxWidth="var(--hero-copy)">
+        <Heading as="h1" id="hero-title" textVariant="display-strong-xl">
+          {hero.title}
         </Heading>
-        <Text textVariant="body-default-xl" onBackground="neutral-medium" wrap="balance">
+        <Text textVariant="body-default-xl" wrap="balance">
           {hero.description}
         </Text>
-        <Row gap="12" horizontal="center" paddingTop="8" s={{ direction: "column" }}>
-          <Button id="hero-cta" href={hero.primaryHref} arrowIcon>
+        <Row gap="12" wrap>
+          <Button
+            id="hero-cta"
+            data-border="rounded"
+            hover="rise"
+            href={hero.primaryHref}
+            size="l"
+            tone="accent"
+          >
             {hero.primaryCta}
           </Button>
-          <Button variant="secondary" href={hero.secondaryHref}>
+          <Button data-border="rounded" href={hero.secondaryHref} size="l" variant="glass">
             {hero.secondaryCta}
           </Button>
         </Row>
+        <Column gap="8" paddingTop="16">
+          <Text textVariant="body-default-m">{hero.legendLead}</Text>
+          <Row gap="24" textVariant="label-strong-m" vertical="center" wrap>
+            <Row gap="8" vertical="center">
+              <span aria-hidden="true" className="legend-leaf legend-leaf-gold" />
+              {fill(hero.legendPlanted)}
+            </Row>
+            <Row gap="8" vertical="center">
+              <span aria-hidden="true" className="legend-leaf legend-leaf-green" />
+              {fill(hero.legendGoal)}
+            </Row>
+          </Row>
+        </Column>
       </Column>
-    </Column>
+    </Ground>
   );
 }

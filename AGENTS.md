@@ -22,8 +22,9 @@ The scaffold runs as it is: leave providers, auth, organizations and `src/lib/` 
 - **Copy:** `src/content/index.ts` re-exports the files under `src/content/`.
 
 ### Landing & marketing
-- **Landing page:** `src/app/(landing)/home-content.tsx` composes `src/app/(landing)/components/` (Hero, Showcase, Compose, Capabilities, Agents, Testimonials, Pricing, Faq; several hold their copy inline), with Header and Footer beside them; menus in `src/content/misc/navigation.tsx`.
-- **Copy:** `src/content/` (about, brand, pricing, `misc/faq.js`, `misc/testimonials.js`).
+- **Landing page:** `src/app/(landing)/home-content.tsx` composes the drawn sections in `src/app/(landing)/components/` (Hero, Purpose, Impact, WaysToSupport, Trail, VolunteerWall, Statement, Faq), with Header and Footer beside them. Each section is a `Ground`: a `StyleScope` in one of Konpal's colours whose `Ridge` rises over the section before it, so give a section room at its foot. Drawings are in `components/artwork/`, their CSS and the sections' type tokens in `components/landing.css` (artwork only; layout, type and controls stay core components).
+- **The hero tree:** `artwork/HopeTree.tsx` draws one leaf for each of `TREE_GOAL` trees, golden ones for the `trees` stat, both in `src/content/landing/impact.ts`.
+- **Copy:** `src/content/landing/labels.ts` (words) and `impact.ts` (numbers, partners, volunteers); `src/content/` holds the rest (blog, brand, legal).
 - **`/` and `/home`:** `/` (`src/app/(landing)/page.tsx`) is the static landing page and its canonical URL. With the dashboard surface, the proxy rewrites a dashboard user's `/` (signed in; in demo mode, a browser that opened it) to `/start` (splash, then the dashboard) and opens `/home` to them; everyone else, crawlers too, is redirected from `/home` to `/`.
 - **SEO:** `src/app/(landing)/sitemap.ts` (landing, marketing and legal pages), `src/app/robots.ts` (points at the sitemaps, keeps crawlers out of `/app` and the API).
 - **Legal:** `src/content/legal/*.mdx` at `/privacy-policy` and `/terms-of-use` (rename the route folders to change the URLs).

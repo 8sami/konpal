@@ -15,10 +15,13 @@ export interface ImpactStat {
   suffix?: string;
 }
 
+/** The number of trees Konpal hopes to plant: one leaf each on the hero tree. */
+export const TREE_GOAL = 10_000;
+
 export const impactStats: ImpactStat[] = [
-  { key: "trees", label: "Trees planted", value: 12840, suffix: "+" },
-  { key: "volunteers", label: "Volunteers gathered", value: 3420, suffix: "+" },
-  { key: "funds", label: "Funds raised", value: 186, prefix: "$", suffix: "k" },
+  { key: "trees", label: "Trees planted", value: 600 },
+  { key: "volunteers", label: "Volunteers gathered", value: 26 },
+  { key: "funds", label: "Funds raised", value: 100, suffix: "K" },
 ];
 
 export interface Partner {
