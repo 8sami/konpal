@@ -25,7 +25,18 @@ export const Header = () => {
 
   return (
     <>
-      <Fade height="4rem" fillWidth to="bottom" position="fixed" top="0" base="transparent" zIndex={2} pointerEvents="none"/>
+      {visible && (
+        <Fade
+          height="4rem"
+          fillWidth
+          to="bottom"
+          position="fixed"
+          top="0"
+          base="transparent"
+          zIndex={2}
+          pointerEvents="none"
+        />
+      )}
       <Row
         fillWidth
         horizontal="center"
@@ -34,6 +45,7 @@ export const Header = () => {
         position="fixed"
         top="0"
         zIndex={2}
+        inert={!visible}
         style={{
           transform: visible ? "translateY(0)" : "translateY(-120%)",
           transition: "transform 300ms ease",
@@ -53,8 +65,10 @@ export const Header = () => {
           background="page"
         >
           <Logo
-            icon={{ light: "/trademarks/icon-light.svg", dark: "/trademarks/icon-dark.svg" }}
-            wordmark={{ light: "/trademarks/wordmark-light.svg", dark: "/trademarks/wordmark-dark.svg" }}
+            wordmark={{
+              light: "/trademarks/konpal-logo.png",
+              dark: "/trademarks/konpal-logo-white.png",
+            }}
             href="/"
             alt={schema.name}
             brand={{ copy: true, url: "/brand" }}

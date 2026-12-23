@@ -1,86 +1,110 @@
+import { landingLabels } from "@/content/landing/labels";
+import { labelsFor } from "@/lib/i18n";
+import { getLocale } from "@/lib/i18n/server";
+import { schema, social } from "@/resources";
 import {
   Button,
   Column,
   Grid,
+  Heading,
   Logo,
+  Media,
   Row,
   SmartLink,
   Text,
 } from "@once-ui-system/core";
-import { Cta } from "./Cta";
-import { schema, social } from "@/resources";
-import { getLocale } from "@/lib/i18n/server";
-import { labelsFor } from "@/lib/i18n";
-import { landingLabels } from "@/content/landing/labels";
+import { Ground } from "./Ground";
+import { Ridge } from "./artwork/Ridge";
 
+/** The closing call and the site's links, on the forest floor under a neem tree. */
 export const Footer = async () => {
-  const t = labelsFor(landingLabels, await getLocale());
-  const { columns, staffLogin, rights, tagline } = t.footer;
-
-  const linkColumns = [columns.organization, columns.support, columns.legal];
+  const { cta, footer } = labelsFor(landingLabels, await getLocale());
+  const { columns } = footer;
 
   return (
-    <Column as="footer" fillWidth horizontal="center" paddingTop="xl" gap="xl">
-      <Cta />
-      <Row fillWidth paddingX="l" maxWidth="l" paddingY="xl" gap="xl" m={{direction: "column"}}>
-        <Column fillWidth vertical="center" gap="40" paddingX="20">
-          <Row gap="12" textVariant="label-default-m" maxWidth="l" vertical="center">
-            <Logo style={{marginLeft: "-0.125rem"}} showIn="dark" href="/" icon="/trademarks/icon-dark.svg" size="m" />
-            <Logo style={{marginLeft: "-0.125rem"}} showIn="light" href="/" icon="/trademarks/icon-light.svg" size="m" />
-            <Text onBackground="neutral-weak">{tagline}</Text>
-          </Row>
-          <Row horizontal="between" gap="xl" paddingX="2" m={{direction: "column"}} vertical="center">
-            <Grid columns={4} m={{columns: 2}} s={{columns: 1}} fillWidth gap="32">
-              {linkColumns.map((column) => (
-                <Column key={column.heading} fillWidth gap="12" textVariant="label-default-m">
-                  <Row paddingX="2" marginBottom="8">
-                    {column.heading}
-                  </Row>
-                  {column.links.map((link) => (
-                    <Row key={link.href}>
-                      <SmartLink href={link.href}>{link.label}</SmartLink>
-                    </Row>
-                  ))}
-                </Column>
-              ))}
-              <Column fillWidth data-border="rounded" gap="8">
-                <Row paddingX="2" marginBottom="12" textVariant="label-default-m">
-                  {columns.connect.heading}
-                </Row>
-                {social.map((item) => (
-                  <Button
-                    key={item.name}
-                    href={item.link}
-                    weight="default"
-                    prefixIcon={item.icon}
-                    label={item.name}
-                    size="s"
-                    variant="secondary"
-                  />
-                ))}
-              </Column>
-            </Grid>
-          </Row>
+    <Ground
+      as="footer"
+      artwork={
+        <>
+          <Ridge shape="dip" trees="left" />
+          <div className="neem">
+            <Media
+              alt=""
+              aspectRatio="1400 / 1735"
+              sizes="(max-width: 768px) 80vw, 45vw"
+              src="/images/landing/neemtree.webp"
+            />
+          </div>
+        </>
+      }
+      ground="forest"
+      overflowX="clip"
+      paddingBottom="32"
+      paddingTop="104"
+    >
+      <Column gap="32" horizontal="start" maxWidth={680}>
+        <Heading as="h2" textVariant="display-strong-xl" data-exclude-nav>
+          {cta.title}
+        </Heading>
+        <Text textVariant="body-default-xl">{cta.description}</Text>
+        <Row gap="12" wrap>
+          <Button
+            id="cta-button"
+            data-border="rounded"
+            hover="rise"
+            href={cta.primaryHref}
+            size="l"
+            tone="accent"
+          >
+            {cta.primaryCta}
+          </Button>
+          <Button data-border="rounded" href={cta.secondaryHref} size="l" variant="glass">
+            {cta.secondaryCta}
+          </Button>
+        </Row>
+      </Column>
+      <div className="neem-room" />
+      <Grid columns="4" fillWidth gap="32" s={{ columns: "2" }}>
+        {[columns.organization, columns.support, columns.legal].map((column) => (
+          <Column gap="12" key={column.heading} textVariant="body-default-m">
+            <Text textVariant="label-strong-m">{column.heading}</Text>
+            {column.links.map((link) => (
+              <Row key={link.href}>
+                <SmartLink href={link.href}>{link.label}</SmartLink>
+              </Row>
+            ))}
+          </Column>
+        ))}
+        <Column gap="12" textVariant="body-default-m">
+          <Text textVariant="label-strong-m">{columns.connect.heading}</Text>
+          {social.map((item) => (
+            <Row key={item.name}>
+              <SmartLink href={item.link}>{item.name}</SmartLink>
+            </Row>
+          ))}
         </Column>
-      </Row>
-      <Row fillWidth horizontal="center" borderTop="neutral-alpha-medium">
-        <Row
-          fillWidth
-          paddingX="l"
-          maxWidth="l"
-          paddingY="24"
-          textVariant="label-default-s"
-          onBackground="neutral-medium"
-          horizontal="between"
-          vertical="center"
-        >
-          <Text>
-            © {new Date().getFullYear()} {schema.name}{" "}
-            <Text onBackground="neutral-weak">{"// "}{rights}</Text>
+      </Grid>
+      <Row
+        borderTop
+        fillWidth
+        gap="20"
+        horizontal="between"
+        paddingTop="24"
+        textVariant="body-default-s"
+        vertical="center"
+        wrap
+      >
+        <Row gap="20" vertical="center" wrap>
+          <Logo alt={schema.name} href="/" size="m" wordmark="/trademarks/konpal-logo-white.png" />
+          <Text onBackground="neutral-medium">{footer.tagline}</Text>
+        </Row>
+        <Row gap="20" vertical="center" wrap>
+          <Text onBackground="neutral-medium">
+            © {new Date().getFullYear()} {schema.name}. {footer.rights}
           </Text>
-          <SmartLink href="/auth">{staffLogin}</SmartLink>
+          <SmartLink href="/auth">{footer.staffLogin}</SmartLink>
         </Row>
       </Row>
-    </Column>
+    </Ground>
   );
 };

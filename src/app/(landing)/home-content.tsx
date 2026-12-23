@@ -1,12 +1,20 @@
-import { Hero, Impact, WaysToSupport } from "@/app/(landing)/components";
+import {
+  Faq,
+  Hero,
+  Impact,
+  Purpose,
+  Statement,
+  Trail,
+  VolunteerWall,
+  WaysToSupport,
+} from "@/app/(landing)/components";
 import { Column, Meta, Schema } from "@once-ui-system/core";
 import { baseURL, landing } from "@/resources";
-import { LandingNewsletter } from "./components/LandingNewsletter";
 
 /**
  * The landing page, served at `/` — the one indexed URL for the public site.
- * A single scrolling page: hero, impact stats + volunteer memorial,
- * ways to support (with FAQ), newsletter. The footer's CTA closes the page.
+ * One page of drawn sections, each a Ground in its own colour that rises over
+ * the one before. The FAQ carries the newsletter; the footer closes the page.
  */
 /** The share card's size: `landing.home.image` is drawn at 1200×630, as the OG route's cards are. */
 const SHARE_CARD = { width: 1200, height: 630 };
@@ -34,7 +42,7 @@ export async function generateHomeMetadata() {
 
 export function HomeContent() {
   return (
-    <Column fillWidth horizontal="center" gap="104">
+    <Column fillWidth overflowX="clip">
       <Schema
         as="webPage"
         baseURL={baseURL}
@@ -42,16 +50,14 @@ export function HomeContent() {
         description={landing.home.description}
         path={landing.home.path}
       />
-      <Hero paddingX="l" s={{ paddingX: "16" }} />
-      <Impact maxWidth="l" paddingX="l" paddingTop="xl" s={{ paddingX: "16" }} />
-      <WaysToSupport
-        id="support"
-        maxWidth="l"
-        paddingX="l"
-        paddingTop="xl"
-        s={{ paddingX: "16" }}
-      />
-      <LandingNewsletter paddingX="l" s={{ paddingX: "16" }} />
+      <Hero />
+      <Purpose />
+      <Impact />
+      <WaysToSupport />
+      <Trail />
+      <VolunteerWall />
+      <Statement />
+      <Faq />
     </Column>
   );
 }

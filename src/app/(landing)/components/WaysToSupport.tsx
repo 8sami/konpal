@@ -1,54 +1,100 @@
-import { Column, Heading, Row, Text } from "@once-ui-system/core";
-import { getLocale } from "@/lib/i18n/server";
-import { labelsFor } from "@/lib/i18n";
 import { landingLabels } from "@/content/landing/labels";
-import { Background1 } from "./blocks/Background1";
-import { Faq } from "./blocks/Faq";
-import { Plans } from "./blocks/Plans";
-import { Testimonial } from "./blocks/Testimonial";
+import { labelsFor } from "@/lib/i18n";
+import { getLocale } from "@/lib/i18n/server";
+import { Button, Column, Grid, Heading, Icon, Media, Row, Tag, Text } from "@once-ui-system/core";
+import { Ground } from "./Ground";
+import { Ridge } from "./artwork/Ridge";
 
-/**
- * "Ways to support" — the Pricing1 block repurposed for a nonprofit:
- * support tiers instead of plans, a partner testimonial, and the FAQ.
- */
-export const WaysToSupport = async ({ ...flex }: React.ComponentProps<typeof Column>) => {
-  const t = labelsFor(landingLabels, await getLocale());
-  const { support } = t;
+/** The plant on each packet, in the order of `support.tiers`. */
+const plants = [
+  { src: "/images/landing/leaf.webp", className: "packet-leaf" },
+  { src: "/images/landing/sapling.webp", className: "packet-sapling" },
+  { src: "/images/landing/vine-branch.webp", className: "packet-branch" },
+] as const;
+
+/** The ways to support Konpal, each on a seed packet. */
+export async function WaysToSupport() {
+  const { support } = labelsFor(landingLabels, await getLocale());
 
   return (
-    <Column as="section" id="support" fillWidth fitHeight horizontal="center" gap="xl" {...flex}>
-      <Column maxWidth="40rem" gap="12" horizontal="center">
-        <Heading as="h2" align="center" textVariant="display-strong-m">
+    <Ground
+      artwork={<Ridge shape="gentle" trees="both" />}
+      aria-labelledby="support-title"
+      ground="forest"
+      id="support"
+      paddingBottom="160"
+      paddingTop="80"
+    >
+      <Row
+        fillWidth
+        gap="24"
+        horizontal="between"
+        m={{ direction: "column", horizontal: "start", vertical: "start" }}
+        vertical="end"
+      >
+        <Heading as="h2" id="support-title" textVariant="display-strong-l">
           {support.title}
         </Heading>
-        <Text align="center" onBackground="neutral-medium" textVariant="body-default-xl" wrap="balance">
-          {support.description}
-        </Text>
-      </Column>
-      <Plans
-        id="support"
-        maxWidth="m"
-        plans={support.tiers}
-        popularBadge={support.popularBadge}
-      />
-      <Row maxWidth="m" marginY="l" padding="l" radius="xl" overflow="hidden" horizontal="center">
-        <Background1 top="0" left="0" />
-        <Testimonial
-          maxWidth="s"
-          content={support.testimonial.content}
-          name={support.testimonial.name}
-          company={{ name: support.testimonial.company }}
-          role={support.testimonial.role}
-        />
+        <Column maxWidth={440}>
+          <Text onBackground="neutral-medium" textVariant="body-default-l">
+            {support.description}
+          </Text>
+        </Column>
       </Row>
-      <Faq
-        maxWidth="m"
-        title={support.faq.title}
-        description={support.faq.description}
-        categories={support.faq.categories}
-        moreQuestions={support.faq.moreQuestions}
-        email={support.faq.email}
-      />
-    </Column>
+      <Grid columns="3" fillWidth gap="32" m={{ columns: "1" }}>
+        {support.tiers.map((tier, index) => {
+          const plant = plants[index % plants.length] ?? plants[0];
+
+          return (
+            <Column
+              as="article"
+              className={`packet ${plant.className}`}
+              key={tier.name}
+              theme="light"
+            >
+              <Row center className="packet-window" fillWidth>
+                <div className="packet-plant">
+                  <Media
+                    alt=""
+                    fillWidth
+                    objectFit="contain"
+                    height="100%"
+                    sizes="24rem"
+                    src={plant.src}
+                  />
+                </div>
+              </Row>
+              <Column fill gap="20" padding="24">
+                <Row fillWidth gap="12" horizontal="between" vertical="center" wrap>
+                  <Heading as="h3" textVariant="display-strong-s">
+                    {tier.name}
+                  </Heading>
+                  <Text textVariant="heading-strong-m">
+                    {tier.price}
+                    {tier.priceSuffix && ` ${tier.priceSuffix}`}
+                  </Text>
+                </Row>
+                {tier.popular && (
+                  <Row>
+                    <Tag label={support.popularBadge} tone="brand" />
+                  </Row>
+                )}
+                <Column as="ul" gap="12" flex={1}>
+                  {tier.features.map((feature) => (
+                    <Row as="li" gap="12" key={feature} vertical="center">
+                      <Icon name="check" size="xs" />
+                      <Text textVariant="body-default-m">{feature}</Text>
+                    </Row>
+                  ))}
+                </Column>
+                <Button arrowIcon data-border="rounded" fillWidth href={tier.href} size="l">
+                  {tier.cta}
+                </Button>
+              </Column>
+            </Column>
+          );
+        })}
+      </Grid>
+    </Ground>
   );
-};
+}

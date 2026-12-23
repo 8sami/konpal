@@ -1,3 +1,4 @@
+import "./components/landing.css";
 import { Banner, Footer, Header } from "@/app/(landing)/components";
 import { isAuthConfigured } from "@/lib/auth/config";
 import { chirioUrl, feedbackBoard, isFeedbackConfigured } from "@/lib/feedback/chirio";
@@ -15,7 +16,7 @@ export default function RootLayout({
       {/* Above the header's fade, below overlays (Drawer and Dialog sit at 9). */}
       <Banner zIndex={3} />
       <Header />
-      <Column as="main" id="main" fillWidth horizontal="center" flex={1} paddingY="xl">
+      <Column as="main" id="main" fillWidth horizontal="center" flex={1}>
         {children}
       </Column>
       <Footer />

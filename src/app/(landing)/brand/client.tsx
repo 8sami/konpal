@@ -17,7 +17,7 @@ export function BrandClient() {
   };
 
   return (
-    <Column fillWidth horizontal="center">
+    <Column fillWidth horizontal="center" paddingTop="xl" paddingBottom="160">
       <Column fillWidth horizontal="center" paddingX="l">
         <Column maxWidth="l" radius="xl" border="neutral-alpha-medium" overflow="hidden" gap="-1">
           <Column fillWidth paddingX="l" paddingY="128">

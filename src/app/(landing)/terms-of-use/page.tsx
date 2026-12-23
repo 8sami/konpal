@@ -32,7 +32,7 @@ export default async function TermsOfUse() {
   const { metadata, content } = await getTermsOfUseContent();
   
   return (
-    <Column maxWidth="s" gap="l" paddingX="l">
+    <Column maxWidth="s" gap="l" paddingX="l" paddingTop="xl" paddingBottom="160">
       <Schema
         as="webPage"
         baseURL={baseURL}

@@ -44,7 +44,7 @@ export default function Contact() {
   ];
 
   return (
-    <Row fillWidth horizontal="center">
+    <Row fillWidth horizontal="center" paddingTop="xl" paddingBottom="160">
       <Schema
         as="webPage"
         baseURL={baseURL}

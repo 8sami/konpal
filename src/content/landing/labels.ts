@@ -24,13 +24,29 @@ export interface LandingLabels {
     badge: string;
     badgeHref: string;
     title: string;
-    titleMuted: string;
     description: string;
     primaryCta: string;
     primaryHref: string;
     secondaryCta: string;
     secondaryHref: string;
+    /** The tree's legend. {goal} and {planted} are filled in from impact.ts. */
+    legendLead: string;
+    legendPlanted: string;
+    legendGoal: string;
+    treeAlt: string;
   };
+  purpose: {
+    /** The word Konpal in Urdu script. */
+    word: string;
+    title: string;
+    definition: string;
+    principles: { title: string; description: string }[];
+  };
+  trail: {
+    planted: { title: string; lead: string; body: string };
+    next: { title: string; lead: string; cta: string; href: string };
+  };
+  statement: { tagline: string; text: string };
   impact: {
     label: string;
     title: string;
@@ -54,12 +70,6 @@ export interface LandingLabels {
       popular?: boolean;
       features: string[];
     }[];
-    testimonial: {
-      content: string;
-      name: string;
-      role: string;
-      company: string;
-    };
     faq: {
       title: string;
       description: string;
@@ -106,7 +116,11 @@ const landingLabels: Record<string, LandingLabels> = {
       links: {
         home: { label: "Home", href: "/", description: "Back to the start" },
         impact: { label: "Our impact", href: "/#impact", description: "Trees, volunteers, funds" },
-        support: { label: "Ways to support", href: "/#support", description: "Volunteer, donate, partner" },
+        support: {
+          label: "Ways to support",
+          href: "/#support",
+          description: "Volunteer, donate, partner",
+        },
         blog: { label: "Blog", href: "/blog", description: "News from the field" },
         brand: { label: "Brand", href: "/brand", description: "Logos and assets" },
         contact: { label: "Contact", href: "/contact", description: "Get in touch" },
@@ -118,13 +132,50 @@ const landingLabels: Record<string, LandingLabels> = {
       badge: "Community planting days, every month",
       badgeHref: "/blog",
       title: "Plant trees for a greener tomorrow",
-      titleMuted: "",
-      description:
-        "A not-for-profit student-led organization planting trees for charity",
+      description: "A not-for-profit student-led organization planting trees for charity",
       primaryCta: "Sponsor Trees",
       primaryHref: "#support",
       secondaryCta: "Join Us",
       secondaryHref: "/contact",
+      legendLead: "One leaf for every tree we hope to plant.",
+      legendPlanted: "{planted} planted so far",
+      legendGoal: "{goal} is the goal",
+      treeAlt:
+        "A tree with {goal} leaves, one for every tree Konpal hopes to plant. {planted} of them are golden, for the trees planted so far.",
+    },
+    purpose: {
+      word: "کونپل",
+      title: "A fresh sprout.",
+      definition:
+        "Konpal is the Urdu word for a fresh sprout, the first tender leaf that pushes up out of the soil.",
+      principles: [
+        {
+          title: "Planted with care",
+          description: "We choose places where trees can be cared for.",
+        },
+        {
+          title: "Sadaqah Jariyah",
+          description: "A lasting act of giving for a greener future.",
+        },
+        { title: "Open about funding", description: "Transparency is part of the work." },
+      ],
+    },
+    trail: {
+      planted: {
+        title: "The first sponsored plantation.",
+        lead: "Nathiagali was Konpal’s first sponsored remote plantation.",
+        body: "Volunteer groups plant in different cities with Konpal’s support.",
+      },
+      next: {
+        title: "What we are up to next",
+        lead: "New events will be announced soon.",
+        cta: "Help us plant",
+        href: "/contact",
+      },
+    },
+    statement: {
+      tagline: "greenToday, greenerTomorrow",
+      text: "A tree is a promise to care for what we plant, and to be open about how it grows.",
     },
     impact: {
       label: "Impact",
@@ -181,13 +232,6 @@ const landingLabels: Record<string, LandingLabels> = {
           ],
         },
       ],
-      testimonial: {
-        content:
-          "Konpal made it effortless for our team to do good. The impact reports are transparent and every tree we funded is accounted for.",
-        name: "Volunteer name",
-        role: "Volunteer",
-        company: "Community partner",
-      },
       faq: {
         title: "Frequently asked questions",
         description: "Everything about supporting Konpal",
@@ -237,7 +281,8 @@ const landingLabels: Record<string, LandingLabels> = {
     },
     newsletter: {
       title: "Get updates from the field",
-      description: "Planting days, impact numbers and stories from our sites — a few times a month.",
+      description:
+        "Planting days, impact numbers and stories from our sites — a few times a month.",
       placeholder: "you@example.com",
       button: "Subscribe",
     },

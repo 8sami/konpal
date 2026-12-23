@@ -1,0 +1,546 @@
+/*
+  Konpal's drawings: the tree, the hills, the roots, the seed packets and the
+  trail. Layout, type and controls are Once UI components; only artwork lives
+  here, which is also the only place with literal colours.
+*/
+
+/*
+  Room the drawings need. Core writes raw lengths in breakpoint props from the
+  browser, which would move the page after load, so they are set here.
+*/
+:root {
+  --hero-copy: min(45vw, 37.5rem);
+  --hero-foot: 8.333rem;
+}
+@media (max-width: 1024px) {
+  :root {
+    --hero-copy: 100%;
+    --hero-foot: min(136vw, 51.67rem);
+  }
+}
+
+/*
+  Heavy, tight display type for the drawn sections. These are core's own
+  tokens, set only inside them, so the dashboard keeps its type.
+*/
+.drawn {
+  --font-body-weight-default: 500;
+  --font-weight-display-strong: 900;
+  --font-weight-heading-strong: 800;
+  --font-weight-label-strong: 800;
+
+  --font-size-display-xl: clamp(2.708rem, 6.6vw, 6.042rem);
+  --line-height-display-xl: 0.96em;
+  --font-size-display-l: clamp(2.292rem, 5.2vw, 4.583rem);
+  --line-height-display-l: 1em;
+  --font-size-display-m: clamp(1.875rem, 3.6vw, 3.125rem);
+  --line-height-display-m: 1.08em;
+  --font-size-display-s: clamp(1.458rem, 2.4vw, 1.979rem);
+  --line-height-display-s: 1.15em;
+}
+
+/* Anchors stop below the floating header. */
+.drawn[id] {
+  scroll-margin-top: 2rem;
+}
+
+/* Hills between sections */
+.ridge {
+  position: absolute;
+  bottom: calc(100% - 0.4167rem);
+  left: 50%;
+  width: max(100%, 46.67rem);
+  max-width: none;
+  overflow: visible;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.ridge-ground {
+  fill: var(--page-background);
+}
+.paper-tree-forest {
+  fill: #1b3b1c;
+}
+.paper-tree-leaf {
+  fill: #3b703e;
+}
+.paper-tree-moss {
+  fill: #6d9a5b;
+}
+.paper-tree-marigold {
+  fill: #f3c04b;
+}
+.paper-tree-cream {
+  fill: #f5e9db;
+}
+.paper-tree-vein {
+  fill: none;
+  stroke: #f5e9db;
+  stroke-linecap: round;
+  stroke-opacity: 0.55;
+  stroke-width: 3;
+}
+
+/* Hero */
+.hero-hills {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: clamp(10.83rem, 21vw, 20rem);
+}
+.hill-far {
+  fill: #548a50;
+}
+.hill-near {
+  fill: #2a552b;
+}
+.hero-sun {
+  position: absolute;
+  inset-inline-end: 2.5vw;
+  bottom: 9vw;
+  width: min(47vw, 37.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #6fa363;
+  box-shadow: 0 0 0 5vw rgb(111 163 99 / 0.32), 0 0 0 11vw rgb(111 163 99 / 0.16);
+}
+.hero-tree {
+  position: absolute;
+  inset-inline-end: 3vw;
+  bottom: clamp(5.833rem, 9.4vw, 9.167rem);
+  width: min(47vw, 37.5rem);
+}
+.hope-tree {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1000 / 960;
+}
+.hope-tree-wood {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: #2b1a12;
+  transform-origin: 50% 100%;
+}
+.hope-tree-clump {
+  position: absolute;
+  opacity: 0;
+  transform-origin: 50% 85%;
+}
+.hope-tree[data-drawn] .hope-tree-clump {
+  opacity: 1;
+}
+
+@media (max-width: 1024px) {
+  .hero-sun,
+  .hero-tree {
+    inset-inline: auto;
+    left: 50%;
+    width: min(108vw, 41.67rem);
+    transform: translateX(-50%);
+  }
+  .hero-sun {
+    width: min(86vw, 36.67rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hope-tree[data-drawn] .hope-tree-clump {
+    animation: clump-grow 1.1s cubic-bezier(0.16, 1, 0.3, 1) backwards, clump-sway 7s ease-in-out
+      infinite alternate;
+  }
+  .hope-tree-wood {
+    animation: wood-grow 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+}
+@keyframes clump-grow {
+  from {
+    opacity: 0;
+    scale: 0.3;
+  }
+}
+@keyframes clump-sway {
+  from {
+    transform: rotate(-1deg) translateX(-0.4%);
+  }
+  to {
+    transform: rotate(1.2deg) translateX(0.6%);
+  }
+}
+@keyframes wood-grow {
+  from {
+    transform: scaleY(0.4);
+  }
+}
+
+/* Legend: one leaf of each kind */
+.legend-leaf {
+  width: 1.146rem;
+  height: 1.146rem;
+  border-radius: 0 100% 0 100%;
+}
+.legend-leaf-gold {
+  background: #f3c04b;
+}
+.legend-leaf-green {
+  background: #183718;
+}
+
+/* Purpose: the word, the sprout and its roots */
+.urdu-word {
+  color: #3b703e;
+  font-family: var(--font-nastaliq), serif;
+  font-size: clamp(5rem, 15vw, 12.5rem);
+  line-height: 1.75;
+}
+.sprout-room {
+  height: clamp(7.5rem, 14vw, 12.5rem);
+}
+.sprout {
+  position: absolute;
+  bottom: calc(100% - 6.25rem);
+  left: 50%;
+  width: clamp(15rem, 35vw, 28.33rem);
+  transform: translateX(-50%);
+}
+.roots {
+  position: absolute;
+  top: 4.583rem;
+  left: 50%;
+  width: min(100% - 4.167rem, 66.67rem);
+  overflow: visible;
+  transform: translateX(-50%);
+}
+.root,
+.rootlet {
+  fill: none;
+  stroke: #d9b98c;
+  stroke-dasharray: 1;
+  stroke-linecap: round;
+}
+.root {
+  stroke-width: 6;
+}
+.rootlet {
+  stroke-opacity: 0.55;
+  stroke-width: 3;
+}
+.root-tip {
+  fill: #f3c04b;
+}
+.root-tips {
+  padding-top: min(17vw, 14.17rem);
+}
+.soil-stones {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: #3a261b;
+}
+
+/* Numbers as leaves and pebbles */
+.stat-cluster {
+  align-items: center;
+}
+.stat {
+  flex: none;
+  padding: 1.25rem;
+}
+.stat-trees {
+  width: 19.17rem;
+  height: 18.33rem;
+  border-radius: 58% 42% 46% 54% / 48% 56% 44% 52%;
+  background: #1b3b1c;
+  color: #f5e9db;
+  rotate: -3deg;
+}
+.stat-volunteers {
+  width: 12.5rem;
+  height: 12.08rem;
+  margin-block-start: 7.5rem;
+  margin-inline-start: -2.083rem;
+  border-radius: 44% 56% 58% 42% / 56% 44% 56% 44%;
+  background: #f3c04b;
+  color: #1b3b1c;
+}
+.stat-funds {
+  width: 15rem;
+  height: 14.17rem;
+  margin-block-start: -4.167rem;
+  margin-inline-start: -2.5rem;
+  border-radius: 52% 48% 40% 60% / 46% 52% 48% 54%;
+  background: #3b703e;
+  color: #f5e9db;
+  rotate: 3deg;
+}
+
+/* Seed packets */
+.packet {
+  --packet: #f5e9db;
+  --packet-window: #e4d3bc;
+  padding-top: 1.458rem;
+  border-radius: 0 0 1.25rem 1.25rem;
+  background: var(--packet);
+  color: #1b3b1c;
+  mask: radial-gradient(circle at 50% 100%, #000 0.6rem, #0000 0.625rem) 50% 0 / 1.25rem 0.625rem
+    repeat-x, linear-gradient(#000 0 0) 0 0.5167rem / 100% 100% no-repeat;
+  transition: rotate 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.packet:nth-child(1) {
+  rotate: -1.6deg;
+}
+.packet:nth-child(2) {
+  --packet: #f3c04b;
+  --packet-window: #fbe39c;
+  rotate: 0.8deg;
+}
+.packet:nth-child(3) {
+  --packet: #b9d1a4;
+  --packet-window: #dbe8cd;
+  rotate: -0.6deg;
+}
+.packet:hover {
+  rotate: 0deg;
+}
+.packet-window {
+  height: 17.5rem;
+}
+.packet-window::before {
+  content: "";
+  position: absolute;
+  inset: 0.4167rem 1.667rem 0;
+  border-radius: 50% 50% 1.042rem 1.042rem / 62% 62% 1.042rem 1.042rem;
+  background: var(--packet-window);
+}
+.packet-plant {
+  position: relative;
+  height: 15.42rem;
+}
+.packet-leaf .packet-plant {
+  width: 11.25rem;
+  rotate: 14deg;
+}
+.packet-sapling .packet-plant {
+  width: 7.292rem;
+}
+.packet-branch .packet-plant {
+  width: 15.83rem;
+  height: 15.83rem;
+}
+
+/* Trail */
+.trail-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask: linear-gradient(#0000, #000 7.5rem);
+}
+.contour {
+  fill: none;
+  stroke: #3b703e;
+  stroke-opacity: 0.16;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.trail-path {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: #dda42a;
+  stroke-dasharray: 1 19;
+  stroke-linecap: round;
+  stroke-width: 8;
+}
+.trail-pin {
+  position: relative;
+  width: 3.75rem;
+}
+.pin-planted {
+  fill: #3b703e;
+}
+.pin-next {
+  fill: #f5e9db;
+  stroke: #3b703e;
+  stroke-dasharray: 7 7;
+  stroke-width: 3;
+}
+.pin-seed {
+  fill: #f3c04b;
+}
+.pin-leaf {
+  fill: none;
+  stroke: #f5e9db;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3.5;
+}
+@media (min-width: 1025px) {
+  .trail-next {
+    margin-top: 9.167rem;
+  }
+}
+
+/* Plant labels on the volunteer wall */
+.plant-label {
+  --label: #3b703e;
+  padding-bottom: 2.25rem;
+}
+.plant-label::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 0.5rem);
+  width: 1rem;
+  height: 3rem;
+  background: var(--label);
+  clip-path: polygon(0 0, 100% 0, 100% 60%, 50% 100%, 0 60%);
+}
+.plant-label-face {
+  border-radius: 0.75rem 0.75rem 1.5rem 1.5rem;
+  background: var(--label);
+  color: #f5e9db;
+}
+.plant-label:nth-child(3n + 2) {
+  --label: #1b3b1c;
+  translate: 0 1rem;
+}
+.plant-label:nth-child(3n) {
+  --label: #f3c04b;
+  translate: 0 0.35rem;
+}
+.plant-label:nth-child(3n) .plant-label-face {
+  color: #1b3b1c;
+}
+.plant-label:nth-child(odd) {
+  rotate: -1.2deg;
+}
+.plant-label:nth-child(even) {
+  rotate: 1deg;
+}
+
+/* Ribbon */
+.ribbon {
+  position: relative;
+  width: max(100%, 50rem);
+  margin: 0 0 2.5rem;
+  overflow: visible;
+}
+.ribbon-band {
+  fill: none;
+  stroke: #f3c04b;
+  stroke-width: 84;
+}
+.ribbon-text {
+  fill: #1b3b1c;
+  font-family: var(--font-heading);
+  font-size: 40px;
+  font-weight: 900;
+}
+
+/* Closing */
+.neem-room {
+  height: 5rem;
+}
+.neem {
+  position: absolute;
+  top: -0.8333rem;
+  inset-inline-end: 0;
+  mask: linear-gradient(#0000, #000 22%);
+  width: clamp(13.33rem, 40vw, 31rem);
+  pointer-events: none;
+}
+
+@media (max-width: 1024px) {
+  .trail-path {
+    display: none;
+  }
+  .stat-cluster {
+    zoom: 0.86;
+  }
+}
+@media (max-width: 768px) {
+  .stat-cluster {
+    zoom: 1;
+    flex-direction: column;
+    width: 100%;
+  }
+  .stat-trees {
+    width: 14.17rem;
+    height: 13.33rem;
+    align-self: flex-start;
+  }
+  .stat-volunteers {
+    width: 10.42rem;
+    height: 10rem;
+    margin: -2.083rem 0 0;
+    align-self: flex-end;
+  }
+  .stat-funds {
+    width: 11.67rem;
+    height: 10.83rem;
+    margin-block-start: -2.083rem;
+    margin-inline-start: 0.8333rem;
+    align-self: flex-start;
+  }
+  .packet-window {
+    height: 15rem;
+  }
+  .packet .packet-plant {
+    height: 13.33rem;
+  }
+  .packet-leaf .packet-plant {
+    width: 9.583rem;
+  }
+  .packet-sapling .packet-plant {
+    width: 6.25rem;
+  }
+  .packet-branch .packet-plant {
+    width: 13.33rem;
+  }
+  .roots {
+    display: none;
+  }
+  .root-tips {
+    padding-top: 1.667rem;
+  }
+  .neem-room {
+    height: 15rem;
+  }
+  .neem {
+    top: 27rem;
+    width: 15rem;
+  }
+}
+
+/* Drawings that lead the eye along the text turn with it. */
+[dir="rtl"] .hero-hills,
+[dir="rtl"] .neem,
+[dir="rtl"] .trail-path {
+  scale: -1 1;
+}
+
+/* Roots grow as they scroll into view, where the browser can tie the two. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .root,
+    .rootlet {
+      animation: root-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 45%;
+    }
+  }
+}
+@keyframes root-grow {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
